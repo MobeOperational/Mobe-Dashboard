@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOBE EV Rental — Operations Dashboard</title>
+  <script src="https://www.gstatic.com/charts/loader.js"></script>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-subtle: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --ink: #0F172A;
+      --ink-secondary: #334155;
+      --muted: #64748B;
+      --accent: #0284C7;
+      --accent-hover: #0369A1;
+      --accent-soft: #F0F9FF;
+      --green: #059669;
+      --green-soft: #ECFDF5;
+      --red: #DC2626;
+      --red-soft: #FEF2F2;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 16px -4px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 20px 40px -15px rgba(15, 23, 42, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      font-size: 14px;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .hidden { display: none !important; }
+
+    /* LOGIN VIEW */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top right, #E0F2FE 0%, var(--bg) 55%);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 28px;
+      box-shadow: var(--shadow-lg);
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      letter-spacing: 0.04em;
+    }
+    .brand-logo { height: 32px; width: auto; object-fit: contain; }
+    .login-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .login-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--bg);
+      outline: none;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+    .field input:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    }
+    .remember-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 4px 0 20px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .remember-row input { width: 15px; height: 15px; accent-color: var(--accent); }
+    .err-box {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid #FECACA;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      min-height: 36px;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .btn-primary {
+      width: 100%;
+      background: var(--ink);
+      color: #FFFFFF;
+      min-height: 42px;
+      font-size: 14px;
+    }
+    .btn-primary:hover:not(:disabled) { background: #1E293B; }
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--ink-secondary);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--bg);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+    .btn-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #BAE6FD;
+    }
+    .btn-accent:hover:not(:disabled) { background: #E0F2FE; }
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--muted);
+      border-color: transparent;
+    }
+    .btn-danger-ghost:hover:not(:disabled) {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    /* TOPBAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .mobile-menu-btn:hover {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .mobile-menu-btn svg { width: 18px; height: 18px; }
+    .top-title-wrap { min-width: 0; }
+    .top-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .top-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .auto-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0 10px;
+      min-height: 36px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      user-select: none;
+    }
+    .auto-pill input { accent-color: var(--accent); }
+
+    /* SIDEBAR & APP LAYOUT */
+    .app-layout {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      min-height: calc(100vh - 61px);
+    }
+    .sidebar {
+      width: 236px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      position: sticky;
+      top: 61px;
+      height: calc(100vh - 61px);
+      overflow-y: auto;
+    }
+    .sidebar-mobile-head {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px 14px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-mobile-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .sidebar-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 0 10px 10px;
+    }
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .nav-tab {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-tab-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .nav-tab:hover {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .nav-tab.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #BAE6FD;
+    }
+    .nav-tab svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .nav-tab-count {
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .nav-tab.active .nav-tab-count {
+      background: #E0F2FE;
+      color: var(--accent);
+    }
+    .sidebar-footer {
+      padding: 12px 10px 0;
+      border-top: 1px solid var(--surface-subtle);
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      z-index: 45;
+    }
+    .sidebar-backdrop.open { display: block; }
+
+    /* MAIN LAYOUT */
+    .container {
+      flex: 1;
+      min-width: 0;
+      padding: 24px 28px;
+    }
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .tab-panel.active {
+      display: flex;
+      animation: fadeSlideIn 0.18s ease-out;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .section-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* KPI GRID */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+    .kpi-card {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .kpi-clickable {
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .kpi-clickable:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .kpi-val {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-top: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .text-green { color: var(--green); }
+    .text-red { color: var(--red); }
+    .text-accent { color: var(--accent); }
+
+    /* CHARTS GRID */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 12px;
+    }
+    .chart-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .chart-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .chart-toggle-group {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 2px;
+    }
+    .chart-toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chart-toggle-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+    .chart-box {
+      width: 100%;
+      height: 290px;
+    }
+
+    /* AREA GRID */
+    .area-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .area-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--surface-subtle);
+    }
+    .area-card-title { font-size: 14px; font-weight: 700; }
+    .area-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .area-stat-box {
+      background: var(--bg);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+    }
+    .area-stat-clickable {
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .area-stat-clickable:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .area-stat-box span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+    .area-stat-box strong {
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* TABLES */
+    .table-card { padding: 0; overflow: hidden; }
+    .table-head-bar {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-height: 62vh;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      color: var(--muted);
+      padding: 10px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      z-index: 5;
+    }
+    thead th.sortable {
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    thead th.sortable:hover {
+      color: var(--ink);
+      background: var(--surface-subtle);
+    }
+    tbody td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--surface-subtle);
+      white-space: nowrap;
+      color: var(--ink-secondary);
+    }
+    tbody td.addr-cell {
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--bg); }
+    tbody tr.clickable-row { cursor: pointer; }
+    tbody tr.clickable-row:hover { background: var(--accent-soft); }
+    tbody tr.row-total {
+      background: var(--surface-subtle);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    tbody tr.row-total td { color: var(--ink); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .center { text-align: center; }
+
+    /* MINIMALIST MIS COMPACT LAYOUT */
+    .mis-shell {
+      max-width: 860px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .mis-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 2px 4px;
+    }
+    .mis-header-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .mis-header-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .mis-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .mis-pill span {
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .mis-compact-card {
+      padding: 0;
+      overflow: hidden;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    .mis-compact-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+    }
+    .mis-compact-head .section-title {
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .mis-compact-badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .mis-compact-table {
+      font-size: 12px;
+    }
+    .mis-compact-table thead th {
+      padding: 8px 12px;
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      background: #F8FAFC;
+      color: var(--muted);
+    }
+    .mis-compact-table tbody td {
+      padding: 7px 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-secondary);
+    }
+    .mis-compact-table tbody tr.row-total td {
+      background: #F8FAFC;
+      border-top: 1px solid var(--border);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .mis-status-cell {
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .mis-sub-hint {
+      cursor: help;
+      border-bottom: 1px dotted var(--border-strong);
+    }
+
+    /* BADGES */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .b-green { background: var(--green-soft); color: var(--green); }
+    .b-red { background: var(--red-soft); color: var(--red); }
+    .b-amber { background: var(--amber-soft); color: var(--amber); }
+    .b-blue { background: var(--accent-soft); color: var(--accent); }
+    .b-gray { background: var(--surface-subtle); color: var(--muted); }
+
+    /* FILTER BAR */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding: 14px 18px;
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .filter-bar input, .filter-bar select {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--bg);
+      outline: none;
+      min-height: 36px;
+    }
+    .search-box input { width: 100%; padding-left: 34px; }
+    .filter-bar input:focus, .filter-bar select:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    /* MOBILE UNIT CARDS (hidden on desktop) */
+    .mobile-unit-list { display: none; }
+    .unit-card {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .unit-card:hover { background: var(--accent-soft); }
+    .unit-card:last-child { border-bottom: none; }
+    .uc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .uc-driver { font-weight: 700; font-size: 14px; color: var(--ink); }
+    .uc-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .uc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--bg);
+      padding: 10px;
+      border-radius: var(--radius-sm);
+    }
+    .uc-metric span {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .uc-metric strong {
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+    .uc-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* DETAIL MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: fadeSlideIn 0.18s ease-out;
+    }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .modal-title { font-size: 16px; font-weight: 700; color: var(--ink); }
+    .modal-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .modal-close {
+      background: var(--surface-subtle);
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 18px;
+      line-height: 1;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .modal-close:hover { background: var(--border); color: var(--ink); }
+    .modal-body {
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+    .modal-item {
+      background: var(--bg);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+    }
+    .modal-item.full { grid-column: span 2; }
+    .modal-item span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+    .modal-item strong {
+      font-size: 13px;
+      color: var(--ink);
+      word-break: break-word;
+    }
+    .modal-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: var(--bg);
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      right: 18px;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 70;
+      max-width: calc(100vw - 36px);
+    }
+    .toast.error { background: var(--red); }
+
+    /* RESPONSIVE MOBILE BREAKPOINTS */
+    @media (max-width: 1024px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .topbar-inner {
+        padding: 12px 16px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .mobile-menu-btn { display: inline-flex; }
+      .top-actions {
+        width: 100%;
+        justify-content: space-between;
+        overflow-x: auto;
+      }
+      .auto-pill { padding: 0 8px; font-size: 11px; }
+      .btn { padding: 8px 10px; font-size: 12px; }
+      .app-layout { display: block; }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        height: 100vh;
+        width: 260px;
+        z-index: 50;
+        transform: translateX(-100%);
+        transition: transform 0.22s ease;
+        box-shadow: var(--shadow-lg);
+        padding: 16px 12px;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-mobile-head { display: flex; }
+      .container { padding: 16px; }
+      .tab-panel { gap: 18px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .kpi-card { padding: 14px; }
+      .kpi-val { font-size: 18px; }
+      .area-grid { grid-template-columns: 1fr; }
+      .chart-box { height: 250px; }
+      .filter-bar { padding: 12px 14px; gap: 8px; }
+      .search-box { min-width: 100%; }
+      .filter-bar select { flex: 1; }
+      /* Prevent iOS Safari auto-zoom on inputs */
+      .field input, .filter-bar input, .filter-bar select { font-size: 16px; }
+      /* Switch Fleet Directory & Driver DB to mobile card view */
+      .desktop-unit-table { display: none; }
+      .mobile-unit-list { display: block; }
+      .modal-body { grid-template-columns: 1fr; }
+      .modal-item.full { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN PORTAL -->
+  <section id="loginPortal" class="login-wrap">
+    <div class="login-card">
+      <div class="brand-row">
+        <div id="loginLogoBox"><span class="brand-badge">MOBE</span></div>
+      </div>
+      <h1 class="login-title">Fleet Operations Portal</h1>
+      <p id="loginPortalTitle" class="login-sub">Sign in to access EV rental &amp; collection metrics</p>
+
+      <form onsubmit="handleLogin(event)">
+        <div class="field">
+          <label for="inputUser">Username</label>
+          <input id="inputUser" type="text" required autocomplete="username" placeholder="Enter your username" />
+        </div>
+        <div class="field">
+          <label for="inputPass">Password</label>
+          <input id="inputPass" type="password" required autocomplete="current-password" placeholder="Enter your password" />
+        </div>
+        <label class="remember-row">
+          <input id="rememberMe" type="checkbox" checked />
+          Keep me signed in on this device
+        </label>
+        <div id="loginError" class="err-box hidden"></div>
+        <button id="loginBtn" type="submit" class="btn btn-primary">Sign In</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <div id="dashboardApp" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="top-left">
+          <button class="mobile-menu-btn" onclick="toggleMobileSidebar()" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div id="headerLogoBox"><span class="brand-badge">MOBE</span></div>
+          <div class="top-title-wrap">
+            <div id="topbarTitle" class="top-title">MOBE EV Rental — Operations Dashboard</div>
+            <div class="top-meta">
+              <span id="lastSyncLabel">Syncing...</span>
+              <span>&bull;</span>
+              <span id="userBadge">-</span>
+            </div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <label class="auto-pill" title="Refresh automatically every 60 seconds">
+            <input id="autoSyncToggle" type="checkbox" checked onchange="toggleAutoSync()" />
+            Auto 60s
+          </label>
+          <button onclick="syncData(true)" class="btn btn-accent">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+            Sync
+          </button>
+          <button onclick="exportCSV()" class="btn btn-outline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            CSV
+          </button>
+          <button onclick="handleLogout()" class="btn btn-danger-ghost" title="Sign Out">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="closeMobileSidebar()"></div>
+
+    <div class="app-layout">
+      <!-- SIDEBAR MENU -->
+      <aside id="sidebarNav" class="sidebar" aria-label="Dashboard navigation menu">
+        <div>
+          <div class="sidebar-mobile-head">
+            <span class="sidebar-mobile-title">Dashboard Menu</span>
+            <button class="modal-close" onclick="closeMobileSidebar()" aria-label="Close menu">&times;</button>
+          </div>
+          <div class="sidebar-section-label">Navigation</div>
+          <nav class="sidebar-nav">
+            <button id="navBtn-overview" class="nav-tab active" onclick="switchTab('overview')">
+              <span class="nav-tab-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                <span>Overview &amp; Area</span>
+              </span>
+            </button>
+            <button id="navBtn-mis" class="nav-tab" onclick="switchTab('mis')">
+              <span class="nav-tab-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                <span>MIS Report</span>
+              </span>
+            </button>
+            <button id="navBtn-directory" class="nav-tab" onclick="switchTab('directory')">
+              <span class="nav-tab-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                <span>Fleet Directory</span>
+              </span>
+              <span id="navUnitCount" class="nav-tab-count">0</span>
+            </button>
+            <button id="navBtn-drivers" class="nav-tab" onclick="switchTab('drivers')">
+              <span class="nav-tab-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Driver Database</span>
+              </span>
+              <span id="navDriverCount" class="nav-tab-count">0</span>
+            </button>
+          </nav>
+        </div>
+        <div class="sidebar-footer">
+          <div>MOBE &amp; DTJ Operations</div>
+          <div>Click any KPI or chart to filter units.</div>
+        </div>
+      </aside>
+
+      <main class="container">
+        <!-- TAB 1: OVERVIEW & AREA -->
+        <div id="tab-overview" class="tab-panel active">
+          <section>
+            <div class="section-head">
+              <div class="section-title">Executive Overview</div>
+              <div id="sheetUpdatedInfo" class="section-sub">Source: Simple Daily Tracker</div>
+            </div>
+            <div id="kpiGrid" class="kpi-grid"></div>
+          </section>
+
+          <section>
+            <div class="section-head">
+              <div class="section-title">Interactive Fleet Visualization</div>
+              <div class="section-sub">Hover for details or click a chart to filter Fleet Directory</div>
+            </div>
+            <div class="charts-grid">
+              <div class="card chart-card">
+                <div class="chart-card-head">
+                  <div>
+                    <div class="section-title">Unit Status Comparison by Area</div>
+                    <div class="section-sub">Active, Locked, In Office &amp; Cikarang Stock</div>
+                  </div>
+                  <div class="chart-toggle-group" role="group" aria-label="Area chart display mode">
+                    <button id="btnChartStacked" class="chart-toggle-btn active" onclick="setAreaChartMode(true)">Stacked</button>
+                    <button id="btnChartGrouped" class="chart-toggle-btn" onclick="setAreaChartMode(false)">Grouped</button>
+                  </div>
+                </div>
+                <div id="areaComparisonChart" class="chart-box"></div>
+              </div>
+              <div class="card chart-card">
+                <div class="chart-card-head">
+                  <div>
+                    <div class="section-title">Total Fleet Composition</div>
+                    <div class="section-sub">Click a slice to filter by status</div>
+                  </div>
+                </div>
+                <div id="fleetCompositionChart" class="chart-box"></div>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <div class="section-head">
+              <div class="section-title">Performance by Area</div>
+              <div class="section-sub">Click a status on an area card to filter units</div>
+            </div>
+            <div id="areaGrid" class="area-grid"></div>
+          </section>
+
+          <section class="card table-card">
+            <div class="table-head-bar">
+              <div>
+                <div class="section-title">In Office &amp; Cikarang Stock Breakdown</div>
+                <div class="section-sub">Click an area row to view non-deployed units in Fleet Directory</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Area / Entity</th>
+                    <th class="num">In Office (Regular)</th>
+                    <th class="num">In Office (New Unit)</th>
+                    <th class="num">Total In Office</th>
+                    <th class="num">Cikarang Stock</th>
+                    <th class="num">Display / Other</th>
+                    <th class="num">Total Non-Deployed</th>
+                  </tr>
+                </thead>
+                <tbody id="stockBreakdownBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 2: FLEET DIRECTORY -->
+        <div id="tab-directory" class="tab-panel">
+          <section id="fleetDirectorySection" class="card table-card">
+            <div class="table-head-bar">
+              <div>
+                <div class="section-title">Fleet &amp; Billing Directory</div>
+                <div id="tableCountMeta" class="section-sub">0 units displayed</div>
+              </div>
+              <div id="filteredOutTotal" class="section-title text-red"></div>
+            </div>
+
+            <div class="filter-bar" style="border-bottom: 1px solid var(--border);">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input id="searchInput" type="text" oninput="renderTable()" placeholder="Search driver, plate number, or note..." />
+              </div>
+              <select id="areaFilter" onchange="renderTable()">
+                <option value="">All Areas</option>
+              </select>
+              <select id="statusFilter" onchange="renderTable()">
+                <option value="">All Statuses</option>
+              </select>
+              <button onclick="resetFilters()" class="btn btn-outline">Reset</button>
+            </div>
+
+            <!-- DESKTOP TABLE -->
+            <div class="table-wrap desktop-unit-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Area</th>
+                    <th class="sortable" onclick="sortTable('driverName')">Driver Name <span id="sort-driverName"></span></th>
+                    <th>Plate Number</th>
+                    <th>Bike Status</th>
+                    <th class="num sortable" onclick="sortTable('daysRent')">Days Rent <span id="sort-daysRent"></span></th>
+                    <th class="num sortable" onclick="sortTable('totalBilled')">Total Billed <span id="sort-totalBilled"></span></th>
+                    <th class="num sortable" onclick="sortTable('totalCollected')">Total Collected <span id="sort-totalCollected"></span></th>
+                    <th class="num sortable" onclick="sortTable('totalOutstanding')">Outstanding <span id="sort-totalOutstanding"></span></th>
+                    <th class="num sortable" onclick="sortTable('daysOutstanding')">Days Out <span id="sort-daysOutstanding"></span></th>
+                    <th>Action Note</th>
+                  </tr>
+                </thead>
+                <tbody id="unitTableBody"></tbody>
+              </table>
+            </div>
+
+            <!-- MOBILE CARD LIST -->
+            <div id="mobileUnitList" class="mobile-unit-list"></div>
+          </section>
+        </div>
+
+        <!-- TAB 3: MIS REPORT -->
+        <div id="tab-mis" class="tab-panel">
+          <div id="misEmptyState" class="card hidden" style="text-align:center;color:var(--muted);padding:36px;">
+            MIS tab data is not available in the spreadsheet yet.
+          </div>
+
+          <div id="misContentShell" class="mis-shell hidden">
+            <div class="mis-header-bar">
+              <div class="mis-header-title">Management Information Summary</div>
+              <div class="mis-header-pills">
+                <div class="mis-pill"><span>Source</span> MIS</div>
+                <div id="misPillDate" class="mis-pill"><span>Date</span> -</div>
+                <div id="misPillCurr" class="mis-pill"><span>Currency</span> IDR</div>
+              </div>
+            </div>
+
+            <section id="misFleetSection" class="card mis-compact-card hidden">
+              <div class="mis-compact-head">
+                <div class="section-title">A. Fleet Status Breakdown</div>
+                <span class="mis-compact-badge">Hover area counts for Regular / Overdue details</span>
+              </div>
+              <div class="table-wrap">
+                <table class="mis-compact-table">
+                  <thead>
+                    <tr>
+                      <th>Status</th>
+                      <th class="num">Jabo</th>
+                      <th class="num">DTJ</th>
+                      <th class="num">Bali</th>
+                      <th class="num">Total</th>
+                      <th class="num">Share</th>
+                    </tr>
+                  </thead>
+                  <tbody id="misFleetBody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section id="misCommercialSection" class="card mis-compact-card hidden">
+              <div class="mis-compact-head">
+                <div class="section-title">B. Commercial &amp; Receivable Summary</div>
+                <span class="mis-compact-badge">Financial Summary by Area</span>
+              </div>
+              <div class="table-wrap">
+                <table class="mis-compact-table">
+                  <thead id="misCommercialHead"></thead>
+                  <tbody id="misCommercialBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- TAB 4: DRIVER DATABASE -->
+        <div id="tab-drivers" class="tab-panel">
+          <section class="card table-card">
+            <div class="table-head-bar">
+              <div>
+                <div class="section-title">Driver Database (Active &amp; Locked w/ Customer)</div>
+                <div id="driverCountMeta" class="section-sub">0 drivers displayed (click a row for full details)</div>
+              </div>
+              <div id="driverSourceMeta" class="section-sub"></div>
+            </div>
+
+            <div class="filter-bar" style="border-bottom: 1px solid var(--border);">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input id="driverSearchInput" type="text" oninput="renderDriverTable()" placeholder="Search driver name, phone, NIK, address, or plate number..." />
+              </div>
+              <select id="driverSourceFilter" onchange="renderDriverTable()">
+                <option value="">All Databases</option>
+                <option value="MOBE">MOBE (mobe-database)</option>
+                <option value="DTJ">DTJ (dtj-database)</option>
+              </select>
+              <select id="driverStatusFilter" onchange="renderDriverTable()">
+                <option value="">All Statuses</option>
+              </select>
+              <button onclick="resetDriverFilters()" class="btn btn-outline">Reset</button>
+            </div>
+
+            <!-- DESKTOP DRIVER TABLE -->
+            <div class="table-wrap desktop-unit-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Database</th>
+                    <th class="sortable" onclick="sortDriverTable('driverName')">Driver Name <span id="dsort-driverName"></span></th>
+                    <th>Phone</th>
+                    <th>NIK</th>
+                    <th>Address</th>
+                    <th>Plate Number</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="driverTableBody"></tbody>
+              </table>
+            </div>
+
+            <!-- MOBILE DRIVER CARD LIST -->
+            <div id="mobileDriverList" class="mobile-unit-list"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- DETAIL MODAL (UNIT & DRIVER) -->
+  <div id="unitModal" class="modal-backdrop hidden" onclick="closeUnitModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <div>
+          <div id="modalDriver" class="modal-title">-</div>
+          <div id="modalSubtitle" class="modal-sub">-</div>
+        </div>
+        <button class="modal-close" onclick="closeUnitModal()" aria-label="Close">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-foot">
+        <button id="modalCopyBtn" class="btn btn-outline" onclick="copyModalPlate()">Copy Plate</button>
+        <button class="btn btn-accent" onclick="closeUnitModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI API BACKEND (TEMPEL URL /exec DARI GOOGLE APPS SCRIPT DI SINI)
+    // =========================================================================
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbx3dx_soXP3jMdQlI3SCjvMTKec0aQJNEwvWvGMa17khXwcCsf1smUnDdXsmFRfroKe/exec';
+    const STORAGE_KEY = 'mobe_portal_session';
+
+    let appData = null;
+    let currentSession = null;
+    let autoSyncTimer = null;
+    let activeTab = 'overview';
+    let sortState = { key: '', dir: 'asc' };
+    let driverSortState = { key: '', dir: 'asc' };
+    let currentFilteredRows = [];
+    let currentFilteredDrivers = [];
+    let modalPlateText = '';
+    let chartsReady = false;
+    let areaChartStacked = true;
+    let chartResizeTimer = null;
+
+    if (typeof google !== 'undefined' && google.charts) {
+      google.charts.load('current', { packages: ['corechart'] });
+      google.charts.setOnLoadCallback(() => {
+        chartsReady = true;
+        if (appData && activeTab === 'overview') renderCharts();
+      });
+    }
+
+    window.addEventListener('resize', () => {
+      if (!chartsReady || !appData || activeTab !== 'overview') return;
+      clearTimeout(chartResizeTimer);
+      chartResizeTimer = setTimeout(() => renderCharts(), 180);
+    });
+
+    function getSavedSession() {
+      const raw = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.token && parsed.user) return parsed;
+      } catch (e) {}
+      return null;
+    }
+
+    function saveSession(user, token, remember) {
+      const payload = JSON.stringify({ user, token });
+      localStorage.removeItem(STORAGE_KEY);
+      sessionStorage.removeItem(STORAGE_KEY);
+      if (remember) localStorage.setItem(STORAGE_KEY, payload);
+      else sessionStorage.setItem(STORAGE_KEY, payload);
+      currentSession = { user, token };
+    }
+
+    function clearSession() {
+      localStorage.removeItem(STORAGE_KEY);
+      sessionStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem('mobe_portal_user');
+      sessionStorage.removeItem('mobe_portal_user');
+      currentSession = null;
+    }
+
+    async function callGasApi(action, payload = {}) {
+      if (!GAS_API_URL || GAS_API_URL.includes('PASTE_URL')) {
+        throw new Error('GAS_API_URL belum diisi dengan URL /exec dari Google Apps Script.');
+      }
+      const token = currentSession ? currentSession.token : '';
+      const response = await fetch(GAS_API_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify({ action, payload, token })
+      });
+
+      const text = await response.text();
+      try {
+        return JSON.parse(text);
+      } catch (err) {
+        throw new Error('Respons server bukan JSON valid. Periksa URL /exec dan status deployment GAS.');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const res = await callGasApi('getPublicPortalInfo');
+        if (res && res.success && res.data) {
+          const info = res.data;
+          if (info.portalName) document.getElementById('loginPortalTitle').textContent = info.portalName;
+          if (info.logoDataUrl) applyLogos(info.logoDataUrl);
+        }
+      } catch (e) {
+        console.warn('Gagal memuat info portal:', e.message);
+      }
+
+      const saved = getSavedSession();
+      if (saved) {
+        currentSession = saved;
+        try {
+          const check = await callGasApi('checkSession');
+          if (check && check.success && check.user) {
+            openDashboard(check.user);
+          } else {
+            clearSession();
+          }
+        } catch (e) {
+          clearSession();
+        }
+      }
+    });
+
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('sidebarNav');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      const isOpen = sidebar.classList.contains('open');
+      sidebar.classList.toggle('open', !isOpen);
+      backdrop.classList.toggle('open', !isOpen);
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('sidebarNav').classList.remove('open');
+      document.getElementById('sidebarBackdrop').classList.remove('open');
+    }
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+      closeMobileSidebar();
+      document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+
+      const activeBtn = document.getElementById('navBtn-' + tabName);
+      const activePanel = document.getElementById('tab-' + tabName);
+      if (activeBtn) activeBtn.classList.add('active');
+      if (activePanel) activePanel.classList.add('active');
+      if (tabName === 'overview' && appData && chartsReady) {
+        setTimeout(() => renderCharts(), 50);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function applyLogos(dataUrl) {
+      if (!dataUrl) return;
+      document.getElementById('loginLogoBox').innerHTML = `<img src="${dataUrl}" alt="MOBE Logo" class="brand-logo" />`;
+      document.getElementById('headerLogoBox').innerHTML = `<img src="${dataUrl}" alt="MOBE Logo" class="brand-logo" />`;
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      const errBox = document.getElementById('loginError');
+      errBox.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+
+      const u = document.getElementById('inputUser').value;
+      const p = document.getElementById('inputPass').value;
+      const remember = document.getElementById('rememberMe').checked;
+
+      try {
+        const res = await callGasApi('login', { username: u, password: p });
+        btn.disabled = false;
+        btn.textContent = 'Sign In';
+
+        if (res && res.success && res.token && res.user) {
+          saveSession(res.user, res.token, remember);
+          openDashboard(res.user);
+        } else {
+          errBox.textContent = (res && res.message) || 'Sign in failed.';
+          errBox.classList.remove('hidden');
+        }
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Sign In';
+        errBox.textContent = 'Connection error: ' + err.message;
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    function openDashboard(user) {
+      document.getElementById('loginPortal').classList.add('hidden');
+      document.getElementById('dashboardApp').classList.remove('hidden');
+      document.getElementById('userBadge').textContent = `${user.name} (${user.role})`;
+      syncData(false);
+    }
+
+    async function handleLogout(reasonMsg) {
+      stopAutoSync();
+      try {
+        if (currentSession && currentSession.token) {
+          await callGasApi('logout');
+        }
+      } catch (e) {}
+
+      clearSession();
+      appData = null;
+      document.getElementById('dashboardApp').classList.add('hidden');
+      document.getElementById('loginPortal').classList.remove('hidden');
+      document.getElementById('inputPass').value = '';
+
+      const errBox = document.getElementById('loginError');
+      if (typeof reasonMsg === 'string' && reasonMsg) {
+        errBox.textContent = reasonMsg;
+        errBox.classList.remove('hidden');
+      } else {
+        errBox.classList.add('hidden');
+      }
+    }
+
+    async function syncData(showNotif) {
+      document.getElementById('lastSyncLabel').textContent = 'Syncing...';
+      try {
+        const res = await callGasApi('getDashboardData');
+
+        if (!res || !res.success) {
+          if (res && res.code === 'UNAUTHORIZED') {
+            handleLogout(res.message || 'Sesi Anda telah berakhir. Silakan login kembali.');
+            return;
+          }
+          throw new Error((res && res.message) || 'Gagal mengambil data dashboard.');
+        }
+
+        const data = res.data;
+        appData = data;
+        if (data.logoDataUrl) applyLogos(data.logoDataUrl);
+        document.getElementById('topbarTitle').textContent = data.spreadsheetName || 'MOBE EV Rental — Operations Dashboard';
+        document.getElementById('lastSyncLabel').textContent = 'Synced: ' + data.lastSync;
+        document.getElementById('sheetUpdatedInfo').textContent = (data.sheetUpdated ? data.sheetUpdated + ' • ' : '') + 'Source: Simple Daily Tracker';
+        document.getElementById('navUnitCount').textContent = (data.units || []).length;
+
+        const driverList = (data.driverDatabase && data.driverDatabase.drivers) ? data.driverDatabase.drivers : [];
+        document.getElementById('navDriverCount').textContent = driverList.length;
+
+        renderKPIs();
+        renderCharts();
+        renderAreas();
+        renderStockBreakdown();
+        renderMisSections();
+        populateFilters();
+        renderTable();
+        populateDriverFilters();
+        renderDriverTable();
+
+        if (showNotif) showToast('Dashboard synced with spreadsheet.', false);
+        restartAutoSync();
+      } catch (err) {
+        document.getElementById('lastSyncLabel').textContent = 'Sync failed';
+        showToast('Sync error: ' + err.message, true);
+      }
+    }
+
+    function toggleAutoSync() {
+      if (document.getElementById('autoSyncToggle').checked) {
+        restartAutoSync();
+        showToast('Auto-Sync enabled.', false);
+      } else {
+        stopAutoSync();
+        showToast('Auto-Sync paused.', false);
+      }
+    }
+
+    function restartAutoSync() {
+      stopAutoSync();
+      const toggle = document.getElementById('autoSyncToggle');
+      if (!toggle || !toggle.checked) return;
+      const secs = (appData && appData.autoSyncSeconds) || 60;
+      autoSyncTimer = setInterval(() => syncData(false), secs * 1000);
+    }
+
+    function stopAutoSync() {
+      if (autoSyncTimer) { clearInterval(autoSyncTimer); autoSyncTimer = null; }
+    }
+
+    function setAreaChartMode(isStacked) {
+      areaChartStacked = isStacked;
+      document.getElementById('btnChartStacked').classList.toggle('active', isStacked);
+      document.getElementById('btnChartGrouped').classList.toggle('active', !isStacked);
+      renderCharts();
+    }
+
+    function renderCharts() {
+      if (!chartsReady || !appData || typeof google === 'undefined' || !google.visualization) return;
+
+      const areaEl = document.getElementById('areaComparisonChart');
+      const compEl = document.getElementById('fleetCompositionChart');
+      if (!areaEl || !compEl) return;
+
+      const areas = appData.areas || [];
+      if (areas.length) {
+        const areaRows = [['Area', 'Active', 'Locked', 'In Office', 'Cikarang Stock', 'Display / Other']];
+        areas.forEach(a => {
+          areaRows.push([
+            a.name,
+            a.activeUnit || 0,
+            a.lockedUnit || 0,
+            a.inOfficeUnit || 0,
+            a.cikarangStockUnit || 0,
+            a.otherStockUnit || 0
+          ]);
+        });
+
+        const areaData = google.visualization.arrayToDataTable(areaRows);
+        const areaChart = new google.visualization.ColumnChart(areaEl);
+        const areaOptions = {
+          isStacked: areaChartStacked,
+          backgroundColor: 'transparent',
+          chartArea: { left: 42, right: 16, top: 24, bottom: 52, width: '100%', height: '72%' },
+          colors: ['#059669', '#DC2626', '#0284C7', '#F59E0B', '#64748B'],
+          legend: { position: 'bottom', textStyle: { color: '#334155', fontSize: 11 } },
+          hAxis: { textStyle: { color: '#334155', fontSize: 11 } },
+          vAxis: {
+            minValue: 0,
+            gridlines: { color: '#F1F5F9' },
+            textStyle: { color: '#64748B', fontSize: 11 }
+          },
+          bar: { groupWidth: areaChartStacked ? '48%' : '68%' },
+          tooltip: { textStyle: { fontSize: 12 } }
+        };
+
+        google.visualization.events.addListener(areaChart, 'select', () => {
+          const sel = areaChart.getSelection();
+          if (!sel || !sel.length || sel[0].row == null) return;
+          const areaObj = areas[sel[0].row];
+          if (!areaObj) return;
+          const statusMap = {
+            1: '__ACTIVE__',
+            2: '__LOCKED__',
+            3: '__ALL_IN_OFFICE__',
+            4: '__CIKARANG__',
+            5: ''
+          };
+          const targetStatus = statusMap[sel[0].column] !== undefined ? statusMap[sel[0].column] : '';
+          applyQuickFilter(areaObj.name, targetStatus);
+        });
+
+        areaChart.draw(areaData, areaOptions);
+      } else {
+        areaEl.innerHTML = '<div style="text-align:center;padding-top:110px;color:#64748B;">No area data available.</div>';
+      }
+
+      const s = appData.summary || {};
+      const compSlices = [
+        { label: 'Active', val: s.activeUnit || 0, status: '__ACTIVE__', color: '#059669' },
+        { label: 'Locked', val: s.lockedUnit || 0, status: '__LOCKED__', color: '#DC2626' },
+        { label: 'In Office (Regular)', val: s.inOfficeRegular || 0, status: 'In Office', color: '#0284C7' },
+        { label: 'In Office (New Unit)', val: s.inOfficeNew || 0, status: 'In Office (New)', color: '#38BDF8' },
+        { label: 'Cikarang Stock', val: s.cikarangStockUnit || 0, status: '__CIKARANG__', color: '#F59E0B' },
+        { label: 'Display / Other', val: s.otherStockUnit || 0, status: '', color: '#64748B' }
+      ].filter(item => item.val > 0);
+
+      if (compSlices.length) {
+        const compRows = [['Status', 'Units']].concat(compSlices.map(item => [item.label, item.val]));
+        const compData = google.visualization.arrayToDataTable(compRows);
+        const compChart = new google.visualization.PieChart(compEl);
+        const compOptions = {
+          pieHole: 0.52,
+          backgroundColor: 'transparent',
+          chartArea: { left: 16, right: 16, top: 18, bottom: 48, width: '100%', height: '78%' },
+          colors: compSlices.map(item => item.color),
+          legend: { position: 'bottom', textStyle: { color: '#334155', fontSize: 11 } },
+          pieSliceText: 'value',
+          pieSliceTextStyle: { fontSize: 11, bold: true },
+          tooltip: { textStyle: { fontSize: 12 } }
+        };
+
+        google.visualization.events.addListener(compChart, 'select', () => {
+          const sel = compChart.getSelection();
+          if (!sel || !sel.length || sel[0].row == null) return;
+          const chosen = compSlices[sel[0].row];
+          if (chosen) applyQuickFilter('', chosen.status);
+        });
+
+        compChart.draw(compData, compOptions);
+      } else {
+        compEl.innerHTML = '<div style="text-align:center;padding-top:110px;color:#64748B;">No unit data available.</div>';
+      }
+    }
+
+    function renderKPIs() {
+      const s = appData.summary;
+      const items = [
+        { label: 'Total Fleet', val: s.totalUnit, sub: 'View all units in directory', cls: '', filterStatus: '' },
+        { label: 'Active Units', val: s.activeUnit, sub: 'Active with customer', cls: 'text-green', filterStatus: '__ACTIVE__' },
+        { label: 'Locked Units', val: s.lockedUnit, sub: 'Locked with customer', cls: 'text-red', filterStatus: '__LOCKED__' },
+        { label: 'In Office', val: s.inOfficeUnit, sub: 'Regular: ' + s.inOfficeRegular + ' • New: ' + s.inOfficeNew, cls: 'text-accent', filterStatus: '__ALL_IN_OFFICE__' },
+        { label: 'Cikarang Stock', val: s.cikarangStockUnit, sub: 'New unit stock in Cikarang', cls: 'text-accent', filterStatus: '__CIKARANG__' },
+        ...(s.otherStockUnit > 0 ? [{ label: 'Display / Other', val: s.otherStockUnit, sub: 'Surabaya / In Process / Workshop', cls: '' }] : []),
+        { label: 'Total Billed', val: formatCurrency(s.totalBilled), sub: 'Gross rental billed', cls: '' },
+        { label: 'Total Collected', val: formatCurrency(s.totalCollected), sub: 'Collection rate: ' + s.collectionRate, cls: 'text-green' },
+        { label: 'Total Outstanding', val: formatCurrency(s.totalOutstanding), sub: 'Pending receivables', cls: 'text-red' }
+      ];
+      document.getElementById('kpiGrid').innerHTML = items.map(k => {
+        const isClickable = k.filterStatus !== undefined;
+        return `
+          <div class="card kpi-card ${isClickable ? 'kpi-clickable' : ''}"
+               ${isClickable ? `data-status="${k.filterStatus}" onclick="applyQuickFilter('', this.dataset.status)" title="Click to open in Fleet Directory"` : ''}>
+            <div class="kpi-label">${esc(k.label)}</div>
+            <div class="kpi-val ${k.cls}">${esc(k.val)}</div>
+            <div class="kpi-sub">${esc(k.sub)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAreas() {
+      const areas = appData.areas || [];
+      document.getElementById('areaGrid').innerHTML = areas.map(a => `
+        <div class="card">
+          <div class="area-card-head">
+            <div class="area-card-title">${esc(a.name)}</div>
+            <span class="badge b-gray" style="cursor:pointer;" data-area="${esc(a.name)}" onclick="applyQuickFilter(this.dataset.area, '')" title="View all units in ${esc(a.name)}">${a.totalUnit} Units</span>
+          </div>
+          <div class="area-stats">
+            <div class="area-stat-box area-stat-clickable" data-area="${esc(a.name)}" onclick="applyQuickFilter(this.dataset.area, '__ACTIVE__')" title="Filter Active units in ${esc(a.name)}"><span>Active / Locked</span><strong class="text-green">${a.activeUnit}</strong> / <strong class="text-red">${a.lockedUnit}</strong></div>
+            <div class="area-stat-box area-stat-clickable" data-area="${esc(a.name)}" data-status="__ALL_IN_OFFICE__" onclick="applyQuickFilter(this.dataset.area, this.dataset.status)" title="Click to filter In Office units in ${esc(a.name)}"><span>In Office</span><strong class="text-accent">${a.inOfficeUnit || 0}</strong>${a.inOfficeNew ? ` <small style="color:var(--muted);font-weight:500;">(${a.inOfficeNew} new)</small>` : ''}</div>
+            <div class="area-stat-box area-stat-clickable" data-area="${esc(a.name)}" data-status="__CIKARANG__" onclick="applyQuickFilter(this.dataset.area, this.dataset.status)" title="Click to filter Cikarang Stock units in ${esc(a.name)}"><span>Cikarang Stock</span><strong class="text-accent">${a.cikarangStockUnit || 0}</strong></div>
+            ${a.otherStockUnit ? `<div class="area-stat-box area-stat-clickable" data-area="${esc(a.name)}" data-status="__DISPLAY__" onclick="applyQuickFilter(this.dataset.area, this.dataset.status)" title="Click to filter Display Surabaya units in ${esc(a.name)}"><span>Display Surabaya</span><strong class="text-accent">${a.otherStockUnit}</strong></div>` : ''}
+            <div class="area-stat-box"><span>Total Billed</span><strong>${formatCurrency(a.totalBilled)}</strong></div>
+            <div class="area-stat-box"><span>Total Collected</span><strong class="text-green">${formatCurrency(a.totalCollected)}</strong></div>
+            <div class="area-stat-box"><span>Outstanding</span><strong class="text-red">${formatCurrency(a.totalOutstanding)}</strong></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderStockBreakdown() {
+      const areas = appData.areas || [];
+      const tbody = document.getElementById('stockBreakdownBody');
+      if (!areas.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:#64748B;">No area data available.</td></tr>';
+        return;
+      }
+
+      let totReg = 0;
+      let totNew = 0;
+      let totOffice = 0;
+      let totCikarang = 0;
+      let totOther = 0;
+
+      const rowsHtml = areas.map(a => {
+        const reg = a.inOfficeRegular || 0;
+        const nw = a.inOfficeNew || 0;
+        const off = a.inOfficeUnit || 0;
+        const cik = a.cikarangStockUnit || 0;
+        const oth = a.otherStockUnit || 0;
+        const nonDeployed = off + cik + oth;
+
+        totReg += reg;
+        totNew += nw;
+        totOffice += off;
+        totCikarang += cik;
+        totOther += oth;
+
+        return `
+          <tr class="clickable-row" data-area="${esc(a.name)}" onclick="applyQuickFilter(this.dataset.area, '__ALL_IN_OFFICE__')" title="View In Office units in ${esc(a.name)}">
+            <td><strong>${esc(a.name)}</strong></td>
+            <td class="num">${reg}</td>
+            <td class="num">${nw}</td>
+            <td class="num"><strong class="text-accent">${off}</strong></td>
+            <td class="num"><strong class="text-accent">${cik}</strong></td>
+            <td class="num">${oth}</td>
+            <td class="num"><strong>${nonDeployed}</strong></td>
+          </tr>
+        `;
+      }).join('');
+
+      const grandNonDeployed = totOffice + totCikarang + totOther;
+      tbody.innerHTML = rowsHtml + `
+        <tr class="row-total">
+          <td>TOTAL</td>
+          <td class="num">${totReg}</td>
+          <td class="num">${totNew}</td>
+          <td class="num">${totOffice}</td>
+          <td class="num">${totCikarang}</td>
+          <td class="num">${totOther}</td>
+          <td class="num">${grandNonDeployed}</td>
+        </tr>
+      `;
+    }
+
+    function renderMisSections() {
+      const mis = appData.mis;
+      const shell = document.getElementById('misContentShell');
+      const fleetSec = document.getElementById('misFleetSection');
+      const commSec = document.getElementById('misCommercialSection');
+      const emptyBox = document.getElementById('misEmptyState');
+
+      if (!mis) {
+        shell.classList.add('hidden');
+        fleetSec.classList.add('hidden');
+        commSec.classList.add('hidden');
+        emptyBox.classList.remove('hidden');
+        return;
+      }
+      emptyBox.classList.add('hidden');
+      shell.classList.remove('hidden');
+
+      document.getElementById('misPillDate').innerHTML = `<span>Date</span> ${esc(mis.reportingDate || '-')}`;
+      document.getElementById('misPillCurr').innerHTML = `<span>Currency</span> ${esc(mis.currency || 'IDR')}`;
+
+      if (mis.fleetBreakdown && mis.fleetBreakdown.length) {
+        fleetSec.classList.remove('hidden');
+        document.getElementById('misFleetBody').innerHTML = mis.fleetBreakdown.map(row => `
+          <tr class="${row.isTotal ? 'row-total' : ''}">
+            <td class="mis-status-cell">${esc(row.status)}</td>
+            <td class="num"><span class="mis-sub-hint" title="Regular <=2d: ${row.jabo.regular} | Overdue >2d: ${row.jabo.overdue}">${row.jabo.subtotal}</span></td>
+            <td class="num"><span class="mis-sub-hint" title="Regular <=2d: ${row.dtj.regular} | Overdue >2d: ${row.dtj.overdue}">${row.dtj.subtotal}</span></td>
+            <td class="num"><span class="mis-sub-hint" title="Regular <=2d: ${row.bali.regular} | Overdue >2d: ${row.bali.overdue}">${row.bali.subtotal}</span></td>
+            <td class="num"><strong>${row.totalUnit}</strong></td>
+            <td class="num">${esc(row.share)}</td>
+          </tr>
+        `).join('');
+      } else {
+        fleetSec.classList.add('hidden');
+      }
+
+      if (mis.commercialSummary && mis.commercialSummary.length) {
+        commSec.classList.remove('hidden');
+        const shortHeader = h => {
+          const t = String(h || '').trim();
+          if (/jabodetabek/i.test(t)) return 'Jabo';
+          if (/bali/i.test(t)) return 'Bali';
+          return t;
+        };
+        const headers = (mis.commercialHeaders || []).map(shortHeader);
+        document.getElementById('misCommercialHead').innerHTML = `
+          <tr>
+            ${headers.map((h, i) => `<th class="${i > 0 ? 'num' : ''}">${esc(h)}</th>`).join('')}
+          </tr>
+        `;
+        document.getElementById('misCommercialBody').innerHTML = mis.commercialSummary.map(row => {
+          const p = String(row.particular || '');
+          const isCollection = /collected/i.test(p);
+          const isOutstanding = /outstanding/i.test(p);
+          const valCls = isCollection ? 'text-green' : (isOutstanding ? 'text-red' : '');
+          return `
+            <tr>
+              <td class="mis-status-cell">${esc(p)}</td>
+              ${row.values.map(v => `<td class="num ${valCls}">${esc(v || '-')}</td>`).join('')}
+            </tr>
+          `;
+        }).join('');
+      } else {
+        commSec.classList.add('hidden');
+      }
+    }
+
+    function populateFilters() {
+      const units = appData.units || [];
+      const areaSel = document.getElementById('areaFilter');
+      const statusSel = document.getElementById('statusFilter');
+      const prevArea = areaSel.value;
+      const prevStatus = statusSel.value;
+
+      const areas = [...new Set(units.map(u => u.area).filter(Boolean))];
+      const statuses = [...new Set(units.map(u => u.statusBike).filter(Boolean))];
+
+      areaSel.innerHTML = '<option value="">All Areas</option>' +
+        areas.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join('');
+      statusSel.innerHTML = '<option value="">All Statuses</option>' +
+        '<option value="__ACTIVE__">Active Units</option>' +
+        '<option value="__LOCKED__">Locked Units</option>' +
+        '<option value="__ALL_IN_OFFICE__">All In Office (Regular &amp; New)</option>' +
+        '<option value="__CIKARANG__">Cikarang Stock</option>' +
+        '<option value="__DISPLAY__">Display Surabaya</option>' +
+        statuses.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+
+      if (areas.includes(prevArea)) areaSel.value = prevArea;
+      if (prevStatus === '__ACTIVE__' || prevStatus === '__LOCKED__' || prevStatus === '__ALL_IN_OFFICE__' || prevStatus === '__CIKARANG__' || prevStatus === '__DISPLAY__' || statuses.includes(prevStatus)) {
+        statusSel.value = prevStatus;
+      }
+    }
+
+    function applyQuickFilter(areaName, statusVal) {
+      const areaSel = document.getElementById('areaFilter');
+      const statusSel = document.getElementById('statusFilter');
+      document.getElementById('searchInput').value = '';
+      areaSel.value = areaName || '';
+      statusSel.value = statusVal || '';
+      renderTable();
+      switchTab('directory');
+
+      const labelMap = {
+        '__ACTIVE__': 'Active Units',
+        '__LOCKED__': 'Locked Units',
+        '__ALL_IN_OFFICE__': 'In Office',
+        '__CIKARANG__': 'Cikarang Stock',
+        '__DISPLAY__': 'Display Surabaya'
+      };
+      const label = labelMap[statusVal] || statusVal || 'All Units';
+      showToast(`Active filter: ${label}${areaName ? ' (' + areaName + ')' : ''}`, false);
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('areaFilter').value = '';
+      document.getElementById('statusFilter').value = '';
+      sortState = { key: '', dir: 'asc' };
+      updateSortIndicators();
+      renderTable();
+    }
+
+    function sortTable(key) {
+      if (sortState.key === key) {
+        sortState.dir = sortState.dir === 'asc' ? 'desc' : 'asc';
+      } else {
+        sortState.key = key;
+        sortState.dir = key === 'driverName' ? 'asc' : 'desc';
+      }
+      updateSortIndicators();
+      renderTable();
+    }
+
+    function updateSortIndicators() {
+      ['driverName', 'daysRent', 'totalBilled', 'totalCollected', 'totalOutstanding', 'daysOutstanding'].forEach(k => {
+        const el = document.getElementById('sort-' + k);
+        if (!el) return;
+        el.textContent = sortState.key === k ? (sortState.dir === 'asc' ? '▲' : '▼') : '';
+      });
+    }
+
+    function getFilteredUnits() {
+      if (!appData) return [];
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const areaVal = document.getElementById('areaFilter').value;
+      const statusVal = document.getElementById('statusFilter').value;
+
+      const filtered = (appData.units || []).filter(u => {
+        if (areaVal && u.area !== areaVal) return false;
+        if (statusVal === '__ACTIVE__') {
+          if (!String(u.statusBike || '').toLowerCase().includes('active')) return false;
+        } else if (statusVal === '__LOCKED__') {
+          if (!String(u.statusBike || '').toLowerCase().includes('lock')) return false;
+        } else if (statusVal === '__ALL_IN_OFFICE__') {
+          if (!String(u.statusBike || '').toLowerCase().includes('in office')) return false;
+        } else if (statusVal === '__CIKARANG__') {
+          if (!String(u.statusBike || '').toLowerCase().includes('cikarang')) return false;
+        } else if (statusVal === '__DISPLAY__') {
+          const st = String(u.statusBike || '').toLowerCase();
+          if (!st.includes('display') && !st.includes('surabaya')) return false;
+        } else if (statusVal && u.statusBike !== statusVal) {
+          return false;
+        }
+        if (q) {
+          const hay = `${u.area} ${u.driverName} ${u.plateNumber} ${u.statusBike} ${u.actionNote}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sortState.key) {
+        const key = sortState.key;
+        const mult = sortState.dir === 'asc' ? 1 : -1;
+        filtered.sort((a, b) => {
+          const va = a[key];
+          const vb = b[key];
+          if (typeof va === 'number' && typeof vb === 'number') return (va - vb) * mult;
+          return String(va || '').localeCompare(String(vb || '')) * mult;
+        });
+      }
+
+      return filtered;
+    }
+
+    function renderTable() {
+      const rows = getFilteredUnits();
+      currentFilteredRows = rows;
+      const sumOut = rows.reduce((acc, u) => acc + u.totalOutstanding, 0);
+
+      document.getElementById('tableCountMeta').textContent = `Showing ${rows.length} of ${(appData.units || []).length} units (click a row for details)`;
+      document.getElementById('filteredOutTotal').textContent = `Filtered Outstanding: ${formatCurrency(sumOut)}`;
+
+      const tbody = document.getElementById('unitTableBody');
+      const mobileList = document.getElementById('mobileUnitList');
+
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;padding:32px;color:#64748B;">No records match your current filters.</td></tr>';
+        mobileList.innerHTML = '<div style="text-align:center;padding:32px;color:#64748B;">No records match your current filters.</div>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map((u, idx) => `
+        <tr class="clickable-row" onclick="openUnitModal(${idx})">
+          <td>${esc(u.no)}</td>
+          <td>${esc(u.area)}</td>
+          <td><strong style="color:var(--ink)">${esc(u.driverName)}</strong></td>
+          <td>${esc(u.plateNumber)}</td>
+          <td>${statusBadge(u.statusBike)}</td>
+          <td class="num">${u.daysRent}</td>
+          <td class="num">${formatCurrency(u.totalBilled)}</td>
+          <td class="num">${formatCurrency(u.totalCollected)}</td>
+          <td class="num ${u.totalOutstanding > 0 ? 'text-red' : ''}"><strong>${formatCurrency(u.totalOutstanding)}</strong></td>
+          <td class="num">${u.daysOutstanding}</td>
+          <td>${noteBadge(u.actionNote)}</td>
+        </tr>
+      `).join('');
+
+      mobileList.innerHTML = rows.map((u, idx) => `
+        <div class="unit-card" onclick="openUnitModal(${idx})">
+          <div class="uc-top">
+            <div>
+              <div class="uc-driver">${esc(u.driverName)}</div>
+              <div class="uc-sub">${esc(u.area)} &bull; ${esc(u.plateNumber)} &bull; #${esc(u.no)}</div>
+            </div>
+            ${statusBadge(u.statusBike)}
+          </div>
+          <div class="uc-grid">
+            <div class="uc-metric"><span>Billed</span><strong>${formatCurrency(u.totalBilled)}</strong></div>
+            <div class="uc-metric"><span>Collected</span><strong class="text-green">${formatCurrency(u.totalCollected)}</strong></div>
+            <div class="uc-metric"><span>Outstanding</span><strong class="${u.totalOutstanding > 0 ? 'text-red' : ''}">${formatCurrency(u.totalOutstanding)}</strong></div>
+          </div>
+          <div class="uc-foot">
+            <span>Rent: ${u.daysRent}d &bull; Overdue: ${u.daysOutstanding}d</span>
+            <span>${noteBadge(u.actionNote)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openUnitModal(idx) {
+      const u = currentFilteredRows[idx];
+      if (!u) return;
+      modalPlateText = u.plateNumber || '';
+      document.getElementById('modalCopyBtn').classList.toggle('hidden', !modalPlateText);
+      document.getElementById('modalDriver').textContent = u.driverName || '-';
+      document.getElementById('modalSubtitle').textContent = `${u.area} • Plate: ${u.plateNumber || '-'} • No #${u.no || '-'}`;
+
+      document.getElementById('modalBody').innerHTML = `
+        <div class="modal-item"><span>Bike Status</span><div>${statusBadge(u.statusBike)}</div></div>
+        <div class="modal-item"><span>Days Rent / Overdue</span><strong>${u.daysRent} days / ${u.daysOutstanding} days</strong></div>
+        <div class="modal-item"><span>Start Date</span><strong>${esc(u.startDate || '-')}</strong></div>
+        <div class="modal-item"><span>Last Update</span><strong>${esc(u.lastUpdate || '-')}</strong></div>
+        <div class="modal-item"><span>Total Billed</span><strong>${formatCurrency(u.totalBilled)}</strong></div>
+        <div class="modal-item"><span>DP</span><strong>${formatCurrency(u.dp)}</strong></div>
+        <div class="modal-item"><span>Total Collected</span><strong class="text-green">${formatCurrency(u.totalCollected)}</strong></div>
+        <div class="modal-item"><span>Total Outstanding</span><strong class="${u.totalOutstanding > 0 ? 'text-red' : ''}">${formatCurrency(u.totalOutstanding)}</strong></div>
+        <div class="modal-item full"><span>Action Note</span><div>${noteBadge(u.actionNote)}</div></div>
+      `;
+      document.getElementById('unitModal').classList.remove('hidden');
+    }
+
+    /* DRIVER DATABASE FUNCTIONS */
+    function populateDriverFilters() {
+      const db = appData && appData.driverDatabase ? appData.driverDatabase : { drivers: [], sources: [] };
+      const drivers = db.drivers || [];
+      const statusSel = document.getElementById('driverStatusFilter');
+      const prevStatus = statusSel.value;
+
+      const statuses = [...new Set(drivers.map(d => d.status).filter(Boolean))];
+      statusSel.innerHTML = '<option value="">All Statuses</option>' +
+        statuses.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+      if (statuses.includes(prevStatus)) statusSel.value = prevStatus;
+
+      const sourceMetaEl = document.getElementById('driverSourceMeta');
+      if (sourceMetaEl && Array.isArray(db.sources)) {
+        sourceMetaEl.textContent = db.sources
+          .map(s => `${s.source}: ${s.found ? s.count + ' records' : 'tab not found'}`)
+          .join(' • ');
+      }
+    }
+
+    function resetDriverFilters() {
+      document.getElementById('driverSearchInput').value = '';
+      document.getElementById('driverSourceFilter').value = '';
+      document.getElementById('driverStatusFilter').value = '';
+      driverSortState = { key: '', dir: 'asc' };
+      const el = document.getElementById('dsort-driverName');
+      if (el) el.textContent = '';
+      renderDriverTable();
+    }
+
+    function sortDriverTable(key) {
+      if (driverSortState.key === key) {
+        driverSortState.dir = driverSortState.dir === 'asc' ? 'desc' : 'asc';
+      } else {
+        driverSortState.key = key;
+        driverSortState.dir = 'asc';
+      }
+      const el = document.getElementById('dsort-driverName');
+      if (el) el.textContent = driverSortState.key === 'driverName' ? (driverSortState.dir === 'asc' ? '▲' : '▼') : '';
+      renderDriverTable();
+    }
+
+    function getFilteredDrivers() {
+      const drivers = (appData && appData.driverDatabase && appData.driverDatabase.drivers) ? appData.driverDatabase.drivers : [];
+      const q = document.getElementById('driverSearchInput').value.trim().toLowerCase();
+      const sourceVal = document.getElementById('driverSourceFilter').value;
+      const statusVal = document.getElementById('driverStatusFilter').value;
+
+      const filtered = drivers.filter(d => {
+        if (sourceVal && d.source !== sourceVal) return false;
+        if (statusVal && d.status !== statusVal) return false;
+        if (q) {
+          const allFieldValues = (d.fields || []).map(f => f.value).join(' ');
+          const hay = `${d.source} ${d.driverName} ${d.phone} ${d.nik} ${d.address} ${d.plateNumber} ${d.status} ${allFieldValues}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (driverSortState.key) {
+        const key = driverSortState.key;
+        const mult = driverSortState.dir === 'asc' ? 1 : -1;
+        filtered.sort((a, b) => String(a[key] || '').localeCompare(String(b[key] || '')) * mult);
+      }
+
+      return filtered;
+    }
+
+    function renderDriverTable() {
+      const totalDrivers = (appData && appData.driverDatabase && appData.driverDatabase.drivers) ? appData.driverDatabase.drivers.length : 0;
+      const rows = getFilteredDrivers();
+      currentFilteredDrivers = rows;
+
+      document.getElementById('driverCountMeta').textContent = `Showing ${rows.length} of ${totalDrivers} drivers (click a row for full details)`;
+
+      const tbody = document.getElementById('driverTableBody');
+      const mobileList = document.getElementById('mobileDriverList');
+
+      if (!rows.length) {
+        const emptyMsg = totalDrivers === 0
+          ? 'No driver data with status "Active in Customer" or "Locked W/ Customer" found in mobe-database or dtj-database.'
+          : 'No driver records match your current filters.';
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:32px;color:#64748B;">${esc(emptyMsg)}</td></tr>`;
+        mobileList.innerHTML = `<div style="text-align:center;padding:32px;color:#64748B;">${esc(emptyMsg)}</div>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((d, idx) => `
+        <tr class="clickable-row" onclick="openDriverModal(${idx})">
+          <td>${idx + 1}</td>
+          <td><span class="badge ${d.source === 'MOBE' ? 'b-blue' : 'b-amber'}">${esc(d.source)}</span></td>
+          <td><strong style="color:var(--ink)">${esc(d.driverName || '-')}</strong></td>
+          <td>${esc(d.phone || '-')}</td>
+          <td>${esc(d.nik || '-')}</td>
+          <td class="addr-cell" title="${esc(d.address || '')}">${esc(d.address || '-')}</td>
+          <td>${esc(d.plateNumber || '-')}</td>
+          <td>${statusBadge(d.status)}</td>
+        </tr>
+      `).join('');
+
+      mobileList.innerHTML = rows.map((d, idx) => `
+        <div class="unit-card" onclick="openDriverModal(${idx})">
+          <div class="uc-top">
+            <div>
+              <div class="uc-driver">${esc(d.driverName || '-')}</div>
+              <div class="uc-sub">${esc(d.source)} (${esc(d.sheetName)}) &bull; ${esc(d.plateNumber || '-')}</div>
+            </div>
+            ${statusBadge(d.status)}
+          </div>
+          <div class="uc-grid">
+            <div class="uc-metric"><span>Phone</span><strong>${esc(d.phone || '-')}</strong></div>
+            <div class="uc-metric"><span>NIK</span><strong>${esc(d.nik || '-')}</strong></div>
+            <div class="uc-metric"><span>Plate</span><strong>${esc(d.plateNumber || '-')}</strong></div>
+          </div>
+          <div class="uc-foot">
+            <span>${esc(d.address || '-')}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openDriverModal(idx) {
+      const d = currentFilteredDrivers[idx];
+      if (!d) return;
+      modalPlateText = d.plateNumber || '';
+      document.getElementById('modalCopyBtn').classList.toggle('hidden', !modalPlateText);
+      document.getElementById('modalDriver').textContent = d.driverName || '-';
+      document.getElementById('modalSubtitle').textContent = `${d.source} (${d.sheetName}) • Plate: ${d.plateNumber || '-'}`;
+
+      const fields = Array.isArray(d.fields) && d.fields.length
+        ? d.fields
+        : [
+            { label: 'Driver Name', value: d.driverName },
+            { label: 'Phone', value: d.phone },
+            { label: 'NIK', value: d.nik },
+            { label: 'Address', value: d.address },
+            { label: 'Plate Number', value: d.plateNumber },
+            { label: 'Status', value: d.status }
+          ];
+
+      document.getElementById('modalBody').innerHTML = fields.map(f => {
+        const isLong = String(f.label || '').toLowerCase().includes('alamat') ||
+          String(f.label || '').toLowerCase().includes('address') ||
+          String(f.value || '').length > 42;
+        return `
+          <div class="modal-item ${isLong ? 'full' : ''}">
+            <span>${esc(f.label)}</span>
+            <strong>${esc(f.value || '-')}</strong>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('unitModal').classList.remove('hidden');
+    }
+
+    function closeUnitModal(e) {
+      if (e && e.target && e.target.id !== 'unitModal') return;
+      document.getElementById('unitModal').classList.add('hidden');
+    }
+
+    function copyModalPlate() {
+      if (!modalPlateText) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(modalPlateText).then(() => {
+          showToast('Plate number copied: ' + modalPlateText, false);
+        });
+      }
+    }
+
+    function statusBadge(s) {
+      if (!s) return '<span class="badge b-gray">-</span>';
+      if (/active|aktif/i.test(s)) return `<span class="badge b-green">${esc(s)}</span>`;
+      if (/lock|non|black|putus|keluar|berhenti/i.test(s)) return `<span class="badge b-red">${esc(s)}</span>`;
+      if (/office|cikarang|display/i.test(s)) return `<span class="badge b-gray">${esc(s)}</span>`;
+      return `<span class="badge b-amber">${esc(s)}</span>`;
+    }
+
+    function noteBadge(s) {
+      if (!s) return '<span style="color:#CBD5E1">-</span>';
+      if (/need action/i.test(s)) return `<span class="badge b-red">${esc(s)}</span>`;
+      if (/done/i.test(s)) return `<span class="badge b-green">${esc(s)}</span>`;
+      return esc(s);
+    }
+
+    function exportCSV() {
+      if (activeTab === 'drivers') {
+        const drivers = getFilteredDrivers();
+        if (!drivers.length) return;
+        const headers = ['No', 'Database', 'Sheet', 'Driver Name', 'Phone', 'NIK', 'Address', 'Plate Number', 'Status'];
+        const lines = [headers.join(',')].concat(drivers.map((d, i) => [
+          i + 1, d.source, d.sheetName, d.driverName, d.phone, d.nik, d.address, d.plateNumber, d.status
+        ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')));
+
+        const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `MOBE_DTJ_Driver_Database_${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        return;
+      }
+
+      const rows = getFilteredUnits();
+      if (!rows.length) return;
+      const headers = ['No', 'Area', 'Driver Name', 'Plate Number', 'Bike Status', 'Start Date', 'Days Rent', 'Total Billed', 'DP', 'Total Collected', 'Total Outstanding', 'Days Outstanding', 'Action Note'];
+      const lines = [headers.join(',')].concat(rows.map(u => [
+        u.no, u.area, u.driverName, u.plateNumber, u.statusBike, u.startDate,
+        u.daysRent, u.totalBilled, u.dp, u.totalCollected, u.totalOutstanding, u.daysOutstanding, u.actionNote
+      ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')));
+
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `MOBE_Operations_Dashboard_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function formatCurrency(n) {
+      return 'IDR ' + Math.round(n || 0).toLocaleString('en-US');
+    }
+
+    function esc(t) {
+      return String(t === null || t === undefined ? '' : t)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    function showToast(msg, isError) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = 'toast' + (isError ? ' error' : '');
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3500);
+    }
+  </script>
+</body>
+</html>
