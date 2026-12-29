@@ -17,7 +17,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MOBE Ops" />
 
-  <!-- Leaflet Map (Gratis tanpa API Key) -->
+  <!-- Leaflet Map (OpenStreetMap & Esri — Gratis tanpa API Key) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
@@ -1929,7 +1929,7 @@
           </section>
         </div>
 
-        <!-- TAB 5: DRIVER LOCATION (NEW) -->
+        <!-- TAB 5: DRIVER LOCATION (OPENSTREETMAP DEFAULT — NO API KEY) -->
         <div id="tab-locations" class="tab-panel">
           <div class="page-heading">
             <div class="page-heading-copy">
@@ -1968,8 +1968,8 @@
                 <button class="region-pill" data-region="fit" onclick="fitAllMarkers(this)">Paskan Semua Pin</button>
               </div>
               <div class="map-style-switch" title="Ganti gaya peta (Gratis tanpa API Key)">
-                <button id="tileBtn-carto" class="map-style-btn active" onclick="setMapTileStyle('carto')">Clean Map</button>
-                <button id="tileBtn-osm" class="map-style-btn" onclick="setMapTileStyle('osm')">Detail Jalan (OSM)</button>
+                <button id="tileBtn-osm" class="map-style-btn active" onclick="setMapTileStyle('osm')">OpenStreetMap</button>
+                <button id="tileBtn-esri" class="map-style-btn" onclick="setMapTileStyle('esri')">Esri Street</button>
               </div>
             </div>
 
@@ -2036,17 +2036,17 @@
     let modalPlateText = '';
     let chartResizeTimer = null;
 
-    // Leaflet Map State
+    // Leaflet Map State (Default: OpenStreetMap — 100% gratis tanpa API Key)
     let driverMap = null;
     let mapTileLayer = null;
     let mapMarkerLayer = null;
     let mapMarkersById = {};
-    let currentTileStyle = 'carto';
+    let currentTileStyle = 'osm';
     let currentMappedDrivers = [];
 
-    // Kamus koordinat wilayah Indonesia untuk pin alamat driver secara instan tanpa batas kuota API
+    // Kamus koordinat wilayah Indonesia untuk pin alamat driver secara instan
     const INDO_COORDS = [
-      // Jabodetabek & Sekitarnya (spesifik kecamatan/kota lebih dulu)
+      // Jabodetabek & Sekitarnya
       { keys: ['tambun', 'metland tambun'], lat: -6.2615, lng: 107.0645, region: 'Tambun, Bekasi' },
       { keys: ['cikarang'], lat: -6.2869, lng: 107.1520, region: 'Cikarang, Bekasi' },
       { keys: ['cibitung'], lat: -6.2640, lng: 107.0940, region: 'Cibitung, Bekasi' },
@@ -2062,19 +2062,20 @@
       { keys: ['makasar', 'halim'], lat: -6.2685, lng: 106.8850, region: 'Makasar, Jaktim' },
       { keys: ['cakung'], lat: -6.1880, lng: 106.9425, region: 'Cakung, Jaktim' },
       { keys: ['ciracas', 'cibubur'], lat: -6.3315, lng: 106.8780, region: 'Ciracas/Cibubur, Jaktim' },
-      { keys: ['jakarta timur', 'jaktim'], lat: -6.2250, lng: 106.9004, region: 'Jakarta Timur' },
+      { keys: ['kramat jati', 'condet'], lat: -6.2720, lng: 106.8660, region: 'Kramat Jati, Jaktim' },
+      { keys: ['matraman', 'pulogadung', 'jatinegara', 'jakarta timur', 'jaktim'], lat: -6.2250, lng: 106.9004, region: 'Jakarta Timur' },
       { keys: ['kemang', 'mampang'], lat: -6.2607, lng: 106.8133, region: 'Jakarta Selatan' },
-      { keys: ['kebayoran', 'tebet', 'jagakarsa', 'pasar minggu', 'cilandak', 'pesanggrahan', 'jakarta selatan', 'jaksel'], lat: -6.2615, lng: 106.8106, region: 'Jakarta Selatan' },
-      { keys: ['kelapa gading', 'tanjung priok', 'sunter', 'penjaringan', 'cilincing', 'jakarta utara', 'jakut'], lat: -6.1384, lng: 106.8639, region: 'Jakarta Utara' },
-      { keys: ['cengkareng', 'kalideres', 'kebon jeruk', 'grogol', 'palmerah', 'kembangan', 'jakarta barat', 'jakbar'], lat: -6.1674, lng: 106.7637, region: 'Jakarta Barat' },
-      { keys: ['menteng', 'tanah abang', 'kemayoran', 'senen', 'cempaka putih', 'gambir', 'jakarta pusat', 'jakpus'], lat: -6.1862, lng: 106.8341, region: 'Jakarta Pusat' },
+      { keys: ['kebayoran', 'tebet', 'jagakarsa', 'pasar minggu', 'cilandak', 'pesanggrahan', 'pancoran', 'setiabudi', 'jakarta selatan', 'jaksel'], lat: -6.2615, lng: 106.8106, region: 'Jakarta Selatan' },
+      { keys: ['kelapa gading', 'tanjung priok', 'sunter', 'penjaringan', 'cilincing', 'koja', 'pademangan', 'jakarta utara', 'jakut'], lat: -6.1384, lng: 106.8639, region: 'Jakarta Utara' },
+      { keys: ['cengkareng', 'kalideres', 'kebon jeruk', 'grogol', 'palmerah', 'kembangan', 'tambora', 'taman sari', 'jakarta barat', 'jakbar'], lat: -6.1674, lng: 106.7637, region: 'Jakarta Barat' },
+      { keys: ['menteng', 'tanah abang', 'kemayoran', 'senen', 'cempaka putih', 'gambir', 'johar baru', 'sawah besar', 'jakarta pusat', 'jakpus'], lat: -6.1862, lng: 106.8341, region: 'Jakarta Pusat' },
       { keys: ['jakarta', 'dki'], lat: -6.2088, lng: 106.8456, region: 'Jakarta' },
       { keys: ['cimanggis', 'tapos'], lat: -6.3790, lng: 106.8750, region: 'Cimanggis, Depok' },
       { keys: ['sawangan', 'cinere', 'limo'], lat: -6.3945, lng: 106.7685, region: 'Sawangan/Cinere, Depok' },
-      { keys: ['margonda', 'beji', 'sukmajaya', 'pancoran mas', 'depok'], lat: -6.4025, lng: 106.7942, region: 'Depok' },
-      { keys: ['serpong', 'bsd', 'bintaro', 'ciputat', 'pamulang', 'pondok aren', 'tangerang selatan', 'tangsel'], lat: -6.3016, lng: 106.7061, region: 'Tangerang Selatan' },
-      { keys: ['karawaci', 'cikupa', 'curug', 'ciledug', 'cipondoh', 'tangerang'], lat: -6.1783, lng: 106.6319, region: 'Tangerang' },
-      { keys: ['cibinong', 'sentul', 'gunung putri', 'cileungsi', 'parung', 'bojonggede', 'bogor'], lat: -6.5971, lng: 106.8060, region: 'Bogor' },
+      { keys: ['margonda', 'beji', 'sukmajaya', 'pancoran mas', 'cilodong', 'cipayung', 'depok'], lat: -6.4025, lng: 106.7942, region: 'Depok' },
+      { keys: ['serpong', 'bsd', 'bintaro', 'ciputat', 'pamulang', 'pondok aren', 'setu', 'tangerang selatan', 'tangsel'], lat: -6.3016, lng: 106.7061, region: 'Tangerang Selatan' },
+      { keys: ['karawaci', 'cikupa', 'curug', 'ciledug', 'cipondoh', 'pasar kemis', 'kelapa dua', 'tangerang'], lat: -6.1783, lng: 106.6319, region: 'Tangerang' },
+      { keys: ['cibinong', 'sentul', 'gunung putri', 'cileungsi', 'parung', 'bojonggede', 'jonggol', 'ciawi', 'bogor'], lat: -6.5971, lng: 106.8060, region: 'Bogor' },
       { keys: ['karawang'], lat: -6.3227, lng: 107.3376, region: 'Karawang' },
       // Jawa Barat & Banten
       { keys: ['serang', 'cilegon', 'banten'], lat: -6.1200, lng: 106.1503, region: 'Banten' },
@@ -2282,7 +2283,7 @@
 
       return {
         spreadsheetName: 'MOBE Operations Dashboard',
-        lastSync: '30 Dec 2026 · 04:30 WIB',
+        lastSync: '30 Dec 2026 · 05:00 WIB',
         sheetUpdated: '30 Dec 2026',
         autoSyncSeconds: 60,
         summary: {
@@ -2597,6 +2598,17 @@
         document.getElementById('navUnitCount').textContent = (data.units || []).length;
 
         const driverList = (data.driverDatabase && data.driverDatabase.drivers) ? data.driverDatabase.drivers : [];
+        // Fallback otomatis jika header kolom alamat menggunakan variasi nama (Address / Adress / Alamat / Domisili)
+        driverList.forEach(d => {
+          if (!d.address || !String(d.address).trim()) {
+            const f = (d.fields || []).find(x =>
+              /address|adress|alamat|domisili|lokasi/i.test(String(x.label || '')) &&
+              String(x.value || '').trim()
+            );
+            if (f) d.address = String(f.value).trim();
+          }
+        });
+
         document.getElementById('navDriverCount').textContent = driverList.length;
         document.getElementById('navLocationCount').textContent = driverList.length;
 
@@ -2825,7 +2837,6 @@
           </div>
         `;
 
-        // Interactive hover highlight (sharp colors, live center readout, no white blur)
         const svgEl = compEl.querySelector('#donutSvg');
         const centerVal = compEl.querySelector('#donutCenterVal');
         const centerCap = compEl.querySelector('#donutCenterCap');
@@ -3358,6 +3369,7 @@
       document.getElementById('modalBody').innerHTML = fields.map(f => {
         const isLong = String(f.label || '').toLowerCase().includes('alamat') ||
           String(f.label || '').toLowerCase().includes('address') ||
+          String(f.label || '').toLowerCase().includes('adress') ||
           String(f.value || '').length > 42;
         return `
           <div class="modal-item ${isLong ? 'full' : ''}">
@@ -3374,7 +3386,7 @@
     }
 
     // =========================================================================
-    // DRIVER LOCATION MAP (LEAFLET + CARTO VOYAGER / OPENSTREETMAP - NO API KEY)
+    // DRIVER LOCATION MAP (OPENSTREETMAP DEFAULT + ESRI — 100% NO API KEY)
     // =========================================================================
     function initDriverMap() {
       if (driverMap) return;
@@ -3395,24 +3407,23 @@
     }
 
     function setMapTileStyle(style) {
-      currentTileStyle = style;
-      const btnCarto = document.getElementById('tileBtn-carto');
+      currentTileStyle = style === 'esri' ? 'esri' : 'osm';
       const btnOsm = document.getElementById('tileBtn-osm');
-      if (btnCarto) btnCarto.classList.toggle('active', style === 'carto');
-      if (btnOsm) btnOsm.classList.toggle('active', style === 'osm');
+      const btnEsri = document.getElementById('tileBtn-esri');
+      if (btnOsm) btnOsm.classList.toggle('active', currentTileStyle === 'osm');
+      if (btnEsri) btnEsri.classList.toggle('active', currentTileStyle === 'esri');
 
       if (!driverMap || typeof L === 'undefined') return;
       if (mapTileLayer) driverMap.removeLayer(mapTileLayer);
 
-      if (style === 'osm') {
-        mapTileLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          attribution: '&copy; OpenStreetMap contributors',
+      if (currentTileStyle === 'esri') {
+        mapTileLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri',
           maxZoom: 19
         }).addTo(driverMap);
       } else {
-        mapTileLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-          attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-          subdomains: 'abcd',
+        mapTileLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap contributors',
           maxZoom: 19
         }).addTo(driverMap);
       }
@@ -3429,7 +3440,6 @@
     }
 
     function parseExplicitCoords(driver) {
-      // Mendukung jika suatu saat di spreadsheet ada kolom koordinat (-6.23, 106.98) atau lat/lng
       const directLat = Number(driver.lat || driver.latitude);
       const directLng = Number(driver.lng || driver.longitude);
       if (!isNaN(directLat) && !isNaN(directLng) && directLat !== 0 && directLng !== 0) {
@@ -3462,7 +3472,6 @@
         }
       }
 
-      // Fallback cerdas berdasarkan kode plat nomor (DK = Bali, L/W = Surabaya/Sidoarjo, B = Jabodetabek)
       if (/^DK\b/.test(plate)) return { lat: -8.6705 + jitterLat, lng: 115.2126 + jitterLng, region: 'Bali (Estimasi Plat)', exact: false };
       if (/^(L|W)\b/.test(plate)) return { lat: -7.2575 + jitterLat, lng: 112.7521 + jitterLng, region: 'Surabaya/Jatim (Estimasi Plat)', exact: false };
       if (/^B\b/.test(plate)) return { lat: -6.2297 + jitterLat, lng: 106.8750 + jitterLng, region: 'Jabodetabek (Estimasi Plat)', exact: false };
@@ -3520,7 +3529,6 @@
       document.getElementById('locationSummaryBadge').textContent = `${mappedCount} dari ${mapped.length} driver terpetakan`;
       document.getElementById('locListCount').textContent = mapped.length;
 
-      // Render markers on map
       if (driverMap && mapMarkerLayer && typeof L !== 'undefined') {
         mapMarkerLayer.clearLayers();
         mapMarkersById = {};
@@ -3545,7 +3553,6 @@
         });
       }
 
-      // Render right-hand driver list
       const listEl = document.getElementById('locationDriverList');
       if (!mapped.length) {
         listEl.innerHTML = '<div style="padding:28px 16px;text-align:center;color:#64748B;font-size:12.5px;">Tidak ada driver yang cocok dengan filter.</div>';
