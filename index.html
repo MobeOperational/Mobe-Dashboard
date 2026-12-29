@@ -517,31 +517,6 @@
       justify-content: space-between;
       gap: 8px;
     }
-    .chart-toggle-group {
-      display: inline-flex;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 2px;
-      gap: 2px;
-    }
-    .chart-toggle-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .chart-toggle-btn.active {
-      background: var(--surface);
-      color: var(--accent);
-      box-shadow: var(--shadow-sm);
-    }
     .chart-box {
       width: 100%;
       height: 290px;
@@ -1252,7 +1227,6 @@
     .chart-card { padding: 19px 20px 15px; gap: 14px; }
     .chart-card-head { align-items: flex-start; }
     .chart-box { height: 300px; }
-    .chart-toggle-group { background: #F4F8FC; border-color: #E7EDF4; border-radius: 9px; }
     .chart-toggle-btn { padding: 6px 11px; }
     .chart-toggle-btn.active { color: #377FB8; border-radius: 7px; }
 
@@ -1669,6 +1643,477 @@
       .chart-donut-legend-item { font-size: 8px; }
     }
 
+
+    /* Final chart and table alignment pass */
+    .chart-donut-shell {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 2px 2px 0;
+    }
+    .chart-donut-main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 7px;
+      min-height: 0;
+      width: 100%;
+    }
+    .chart-donut-svg {
+      width: 136px;
+      height: 136px;
+      max-width: 100%;
+      flex: 0 0 auto;
+      overflow: visible;
+    }
+    .chart-donut-segment {
+      cursor: pointer;
+      transform: none !important;
+      transition: opacity .16s ease, filter .16s ease;
+      stroke: #FFFFFF;
+      stroke-width: 1.25px;
+      stroke-linejoin: round;
+    }
+    .chart-donut-segment:hover {
+      filter: drop-shadow(0 2px 4px rgba(42,77,109,.16));
+      opacity: .88;
+    }
+    .chart-donut-legend {
+      width: 100%;
+      max-width: 490px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      gap: 6px 16px;
+      padding: 1px 2px;
+    }
+    .chart-donut-legend-item {
+      width: 100%;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: 9px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 0;
+      color: #6F849A;
+      font-size: 9px;
+      line-height: 1.25;
+      text-align: left;
+      border-radius: 5px;
+    }
+    .chart-donut-legend-item i {
+      width: 8px;
+      height: 8px;
+      border-radius: 3px;
+      flex: none;
+      box-shadow: none;
+    }
+    .chart-donut-legend-item span {
+      display: block;
+      min-width: 0;
+      white-space: normal;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+    .chart-donut-legend-item strong {
+      margin: 0;
+      color: #3F5A75;
+      font-size: 9px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .mini-area-title {
+      padding: 5px 2px 0;
+      border-top: 1px solid #EDF2F7;
+      color: #8295A9;
+      font-size: 9px;
+    }
+    .mini-area-bars {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
+      align-items: end;
+      gap: 8px;
+      min-height: 56px;
+      padding: 2px 3px 0;
+    }
+    .mini-area-item { gap: 4px; padding: 0 2px; }
+    .mini-area-track {
+      width: 14px;
+      height: 28px;
+      border-radius: 5px 5px 3px 3px;
+      background: #F2F7FB;
+    }
+    .mini-area-fill { border-radius: 5px 5px 2px 2px; box-shadow: none; }
+    .mini-area-item strong { font-size: 9px; }
+    .mini-area-item small {
+      max-width: 100%;
+      color: #8B9CAF;
+      font-size: 8px;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .chart-donut-shell .chart-footnote { margin-top: 0; }
+
+    /* Tables: keep columns readable instead of compressing them into each other */
+    .table-wrap {
+      width: 100%;
+      overflow: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #D6E3EE transparent;
+      border-radius: 0 0 14px 14px;
+    }
+    .table-wrap table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: auto;
+    }
+    #tab-overview .table-wrap table { min-width: 850px; }
+    .desktop-unit-table table { min-width: 1120px; }
+    #tab-drivers .desktop-unit-table table { min-width: 980px; }
+    #tab-mis .table-wrap table { min-width: 620px; }
+    .table-wrap thead th {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      padding: 11px 13px;
+      line-height: 1.3;
+      white-space: nowrap;
+      vertical-align: middle;
+      background: #F4F8FC;
+      border-bottom: 1px solid #E5EDF5;
+    }
+    .table-wrap tbody td {
+      padding: 11px 13px;
+      line-height: 1.35;
+      vertical-align: middle;
+      white-space: nowrap;
+      border-bottom: 1px solid #EFF3F7;
+    }
+    .table-wrap tbody tr:nth-child(even):not(.row-total) td { background: #FCFDFE; }
+    .table-wrap tbody tr:hover:not(.row-total) td { background: #F3F8FD; }
+    .table-wrap tbody tr.row-total td {
+      background: #F1F6FA;
+      border-top: 1px solid #E2EAF2;
+      border-bottom: 0;
+      font-weight: 700;
+    }
+    #driverTableBody .addr-cell {
+      min-width: 210px;
+      max-width: 270px;
+      white-space: normal;
+      line-height: 1.35;
+    }
+    #unitTableBody td:last-child { min-width: 145px; }
+    .mis-compact-table thead th,
+    .mis-compact-table tbody td { padding: 9px 12px; }
+    .mis-compact-table tbody td:first-child { min-width: 180px; }
+
+    @media (max-width: 768px) {
+      .chart-donut-shell { max-width: 520px; gap: 8px; }
+      .chart-donut-svg { width: 132px; height: 132px; }
+      .chart-donut-legend { gap: 5px 12px; }
+      .chart-donut-legend-item { font-size: 8.5px; }
+      .mini-area-bars { gap: 5px; }
+      #tab-overview .table-wrap table { min-width: 800px; }
+      .desktop-unit-table table { min-width: 1080px; }
+    }
+    @media (max-width: 420px) {
+      .chart-donut-svg { width: 126px; height: 126px; }
+      .chart-donut-legend { column-gap: 9px; }
+      .chart-donut-legend-item { grid-template-columns: 8px minmax(0, 1fr) auto; gap: 5px; font-size: 8.5px; }
+      .chart-donut-legend-item strong { font-size: 8.5px; }
+    }
+
+
+    /* Focused chart refinement: balanced bar chart + fleet composition */
+    .charts-grid {
+      grid-template-columns: minmax(0, 1.35fr) minmax(350px, .95fr);
+      align-items: stretch;
+      gap: 16px;
+    }
+    .chart-card {
+      min-width: 0;
+      min-height: 0;
+      padding: 20px 21px 16px;
+      border-radius: 16px;
+    }
+    .chart-card-head {
+      min-height: 38px;
+      align-items: center;
+      gap: 12px;
+    }
+    .chart-card-head > div:first-child { min-width: 0; }
+    .chart-card-head .section-title {
+      font-size: 13px;
+      line-height: 1.35;
+      letter-spacing: -.01em;
+    }
+    .chart-card-head .section-sub {
+      margin-top: 3px;
+      font-size: 10px;
+      line-height: 1.4;
+    }
+    .chart-box {
+      width: 100%;
+      height: 292px;
+      min-width: 0;
+      overflow: visible;
+    }
+    .chart-modern-shell {
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .chart-svg-scroll {
+      width: 100%;
+      min-width: 0;
+      flex: 1 1 auto;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 3px 0 5px;
+    }
+    .chart-modern-svg {
+      display: block;
+      width: 100%;
+      min-width: 470px;
+      height: 225px;
+      overflow: visible;
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 16px;
+      padding: 0 2px;
+    }
+    .chart-legend-item {
+      font-size: 9px;
+      line-height: 1.3;
+      gap: 6px;
+      padding: 2px 0;
+    }
+    .chart-legend-item i {
+      width: 8px;
+      height: 8px;
+      flex-basis: 8px;
+      border-radius: 3px;
+      box-shadow: none;
+    }
+    .chart-footnote {
+      justify-content: center;
+      font-size: 9px;
+      line-height: 1.3;
+      padding-top: 1px;
+    }
+
+    /* Total Fleet Composition: reliable SVG ring, tidy legend and area summary */
+    .chart-donut-shell {
+      width: 100%;
+      max-width: 560px;
+      min-width: 0;
+      height: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-rows: auto auto auto auto;
+      align-content: space-between;
+      gap: 8px;
+      padding: 0 2px;
+    }
+    .chart-donut-main {
+      width: 100%;
+      min-width: 0;
+      min-height: 150px;
+      display: grid;
+      grid-template-columns: 146px minmax(0, 1fr);
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+    .chart-donut-svg {
+      display: block;
+      width: 146px;
+      height: 146px;
+      max-width: 100%;
+      flex: none;
+      overflow: visible;
+    }
+    .chart-donut-segment {
+      cursor: pointer;
+      transform: none !important;
+      stroke: #FFFFFF;
+      stroke-width: 1.6px;
+      stroke-linejoin: round;
+      transition: opacity .16s ease, filter .16s ease;
+    }
+    .chart-donut-segment:hover {
+      opacity: .88;
+      filter: drop-shadow(0 2px 4px rgba(42,77,109,.14));
+    }
+    .donut-total {
+      fill: #294764;
+      font-size: 24px;
+      font-weight: 750;
+      letter-spacing: -.7px;
+      font-variant-numeric: tabular-nums;
+    }
+    .donut-caption {
+      fill: #90A1B3;
+      font-size: 7.5px;
+      font-weight: 700;
+      letter-spacing: 1.05px;
+    }
+    .chart-donut-legend {
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      padding: 2px 0;
+    }
+    .chart-donut-legend-item {
+      width: 100%;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: 9px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 7px;
+      border: 0;
+      background: transparent;
+      padding: 2px 0;
+      color: #71869B;
+      font: inherit;
+      font-size: 9.5px;
+      line-height: 1.25;
+      text-align: left;
+      cursor: pointer;
+      transition: color .15s ease;
+    }
+    .chart-donut-legend-item:hover { color: #347FB9; }
+    .chart-donut-legend-item i {
+      width: 8px;
+      height: 8px;
+      flex: none;
+      border-radius: 3px;
+      background: var(--legend-color);
+      box-shadow: none;
+    }
+    .chart-donut-legend-item span {
+      display: block;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .chart-donut-legend-item strong {
+      margin: 0;
+      color: #3F5A75;
+      font-size: 9.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .mini-area-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 2px 0;
+      border-top: 1px solid #EDF2F7;
+      color: #8295A9;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .mini-area-bars {
+      width: 100%;
+      min-width: 0;
+      min-height: 57px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(52px, 1fr));
+      align-items: end;
+      gap: 8px;
+      padding: 1px 4px 0;
+    }
+    .mini-area-item {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: end;
+      gap: 4px;
+      padding: 0 2px;
+      border: 0;
+      background: transparent;
+      color: #8FA1B3;
+      font: inherit;
+      cursor: pointer;
+    }
+    .mini-area-track {
+      width: 14px;
+      height: 30px;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      border-radius: 5px 5px 3px 3px;
+      background: #F0F6FB;
+      overflow: hidden;
+    }
+    .mini-area-fill {
+      display: block;
+      width: 100%;
+      min-height: 4px;
+      border-radius: 5px 5px 2px 2px;
+      background: linear-gradient(180deg, #8DDBEA 0%, #4E9DDA 100%);
+      box-shadow: none;
+    }
+    .mini-area-item:nth-child(3n + 2) .mini-area-fill { background: linear-gradient(180deg, #A9B8F1 0%, #647DD1 100%); }
+    .mini-area-item:nth-child(3n) .mini-area-fill { background: linear-gradient(180deg, #9ADCCF 0%, #56B9AD 100%); }
+    .mini-area-item strong { color: #526C87; font-size: 9px; line-height: 1; font-variant-numeric: tabular-nums; }
+    .mini-area-item small { max-width: 100%; color: #8B9CAF; font-size: 8px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chart-donut-shell .chart-footnote { margin: 0; justify-content: center; }
+
+    @media (max-width: 1200px) {
+      .charts-grid { grid-template-columns: minmax(0, 1fr); }
+      .chart-donut-shell { max-width: 620px; }
+    }
+    @media (max-width: 768px) {
+      .chart-card { padding: 16px; }
+      .chart-box { height: 286px; }
+      .chart-modern-svg { width: 100%; height: 218px; min-width: 0; }
+      .chart-donut-shell { max-width: 560px; }
+      .chart-donut-main { grid-template-columns: 140px minmax(0, 1fr); gap: 14px; }
+      .chart-donut-svg { width: 140px; height: 140px; }
+      .chart-donut-legend { gap: 7px; }
+      .chart-donut-legend-item { font-size: 9px; }
+    }
+    @media (max-width: 420px) {
+      .chart-card-head .section-title { font-size: 12.5px; }
+      .chart-box { height: 278px; }
+      .chart-donut-main { grid-template-columns: 128px minmax(0, 1fr); gap: 10px; }
+      .chart-donut-svg { width: 128px; height: 128px; }
+      .chart-donut-legend { gap: 6px; }
+      .chart-donut-legend-item { grid-template-columns: 8px minmax(0, 1fr) auto; gap: 5px; font-size: 8.5px; }
+      .chart-donut-legend-item strong { font-size: 8.5px; }
+      .donut-total { font-size: 22px; }
+      .mini-area-bars { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+    }
+
   </style>
 </head>
 <body>
@@ -1824,12 +2269,9 @@
                 <div class="chart-card-head">
                   <div>
                     <div class="section-title">Unit Status Comparison by Area</div>
-                    <div class="section-sub">Active, Locked, In Office &amp; Cikarang Stock</div>
+                    <div class="section-sub">Grouped comparison of fleet status by area</div>
                   </div>
-                  <div class="chart-toggle-group" role="group" aria-label="Area chart display mode">
-                    <button id="btnChartStacked" class="chart-toggle-btn active" onclick="setAreaChartMode(true)">Stacked</button>
-                    <button id="btnChartGrouped" class="chart-toggle-btn" onclick="setAreaChartMode(false)">Grouped</button>
-                  </div>
+
                 </div>
                 <div id="areaComparisonChart" class="chart-box"></div>
               </div>
@@ -2250,7 +2692,7 @@
     let currentFilteredDrivers = [];
     let modalPlateText = '';
     let chartsReady = true;
-    let areaChartStacked = true;
+    const areaChartStacked = false; // Fixed grouped bars; stacked mode removed.
     let chartResizeTimer = null;
 
     window.addEventListener('resize', () => {
@@ -2259,30 +2701,52 @@
       chartResizeTimer = setTimeout(() => renderCharts(), 180);
     });
 
+    // Storage helpers: guard against browsers that temporarily block storage access.
+    function safeStorageGet(storage, key) {
+      try { return storage.getItem(key); } catch (e) { return null; }
+    }
+
+    function safeStorageSet(storage, key, value) {
+      try { storage.setItem(key, value); return true; } catch (e) { return false; }
+    }
+
+    function safeStorageRemove(storage, key) {
+      try { storage.removeItem(key); } catch (e) {}
+    }
+
     function getSavedSession() {
-      const raw = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
+      const raw = safeStorageGet(localStorage, STORAGE_KEY) ||
+                  safeStorageGet(sessionStorage, STORAGE_KEY);
       if (!raw) return null;
       try {
         const parsed = JSON.parse(raw);
         if (parsed && parsed.token && parsed.user) return parsed;
-      } catch (e) {}
+      } catch (e) {
+        console.warn('Saved MOBE session could not be read:', e);
+      }
       return null;
     }
 
     function saveSession(user, token, remember) {
       const payload = JSON.stringify({ user, token });
-      localStorage.removeItem(STORAGE_KEY);
-      sessionStorage.removeItem(STORAGE_KEY);
-      if (remember) localStorage.setItem(STORAGE_KEY, payload);
-      else sessionStorage.setItem(STORAGE_KEY, payload);
+      safeStorageRemove(localStorage, STORAGE_KEY);
+      safeStorageRemove(sessionStorage, STORAGE_KEY);
+
+      // localStorage keeps the session after browser refresh and browser restart.
+      // If it is unavailable, fall back to sessionStorage for the current tab.
+      const stored = remember
+        ? safeStorageSet(localStorage, STORAGE_KEY, payload)
+        : safeStorageSet(sessionStorage, STORAGE_KEY, payload);
+      if (!stored && remember) safeStorageSet(sessionStorage, STORAGE_KEY, payload);
+
       currentSession = { user, token };
     }
 
     function clearSession() {
-      localStorage.removeItem(STORAGE_KEY);
-      sessionStorage.removeItem(STORAGE_KEY);
-      localStorage.removeItem('mobe_portal_user');
-      sessionStorage.removeItem('mobe_portal_user');
+      safeStorageRemove(localStorage, STORAGE_KEY);
+      safeStorageRemove(sessionStorage, STORAGE_KEY);
+      safeStorageRemove(localStorage, 'mobe_portal_user');
+      safeStorageRemove(sessionStorage, 'mobe_portal_user');
       currentSession = null;
     }
 
@@ -2313,6 +2777,47 @@
         startPreviewMode();
         return;
       }
+
+      // Restore the saved session BEFORE waiting for public portal settings.
+      // This prevents a refresh from leaving the user on the login screen while
+      // the Apps Script endpoint is loading.
+      const saved = getSavedSession();
+      if (saved) {
+        currentSession = saved;
+        openDashboard(saved.user, false);
+        document.getElementById('lastSyncLabel').textContent = 'Restoring session...';
+
+        // Public branding is non-critical; load it in parallel with session restore.
+        const publicInfoTask = loadPublicPortalInfo();
+
+        try {
+          const check = await callGasApi('checkSession');
+          if (check && check.success) {
+            // Some backend versions return only success; keep the saved user as fallback.
+            const restoredUser = check.user || saved.user;
+            currentSession.user = restoredUser;
+            document.getElementById('userBadge').textContent = `${restoredUser.name} (${restoredUser.role})`;
+          } else if (check && check.code === 'UNAUTHORIZED') {
+            await handleLogout(check.message || 'Sesi Anda telah berakhir. Silakan login kembali.');
+            await publicInfoTask;
+            return;
+          }
+          // An inconclusive check response must not erase a valid locally saved token.
+          // getDashboardData below is the final authority and will log out only when
+          // the backend explicitly responds with UNAUTHORIZED.
+        } catch (e) {
+          console.warn('Session check temporarily unavailable; keeping saved session:', e.message);
+        }
+
+        await syncData(false);
+        await publicInfoTask;
+        return;
+      }
+
+      await loadPublicPortalInfo();
+    });
+
+    async function loadPublicPortalInfo() {
       try {
         const res = await callGasApi('getPublicPortalInfo');
         if (res && res.success && res.data) {
@@ -2323,22 +2828,7 @@
       } catch (e) {
         console.warn('Gagal memuat info portal:', e.message);
       }
-
-      const saved = getSavedSession();
-      if (saved) {
-        currentSession = saved;
-        try {
-          const check = await callGasApi('checkSession');
-          if (check && check.success && check.user) {
-            openDashboard(check.user);
-          } else {
-            clearSession();
-          }
-        } catch (e) {
-          clearSession();
-        }
-      }
-    });
+    }
 
     function startPreviewMode() {
       appData = buildPreviewData();
@@ -2436,11 +2926,11 @@
       }
     }
 
-    function openDashboard(user) {
+    function openDashboard(user, shouldSync = true) {
       document.getElementById('loginPortal').classList.add('hidden');
       document.getElementById('dashboardApp').classList.remove('hidden');
       document.getElementById('userBadge').textContent = `${user.name} (${user.role})`;
-      syncData(false);
+      if (shouldSync) syncData(false);
     }
 
     async function handleLogout(reasonMsg) {
@@ -2538,13 +3028,6 @@
       if (autoSyncTimer) { clearInterval(autoSyncTimer); autoSyncTimer = null; }
     }
 
-    function setAreaChartMode(isStacked) {
-      areaChartStacked = isStacked;
-      document.getElementById('btnChartStacked').classList.toggle('active', isStacked);
-      document.getElementById('btnChartGrouped').classList.toggle('active', !isStacked);
-      renderCharts();
-    }
-
     function hexMix(hex, target, amount) {
       const a = hex.replace('#', '');
       const b = target.replace('#', '');
@@ -2582,7 +3065,8 @@
       const areas = appData.areas || [];
 
       if (areas.length) {
-        const width = Math.max(620, areas.length * 175 + 100);
+        const compactViewport = window.matchMedia('(max-width: 768px)').matches;
+        const width = compactViewport ? Math.max(360, areas.length * 108 + 54) : Math.max(620, areas.length * 175 + 100);
         const height = 258;
         const left = 42, right = width - 24, top = 18, baseY = 198;
         const plotH = baseY - top;
@@ -2672,29 +3156,33 @@
       const slices = [
         { label: 'Active', val: Number(summary.activeUnit) || 0, color: '#48B7E6', status: '__ACTIVE__' },
         { label: 'Locked', val: Number(summary.lockedUnit) || 0, color: '#EE9EAD', status: '__LOCKED__' },
-        { label: 'In Office (Regular)', val: Number(summary.inOfficeRegular) || 0, color: '#83D0C3', status: 'In Office' },
-        { label: 'In Office (New Unit)', val: Number(summary.inOfficeNew) || 0, color: '#9FB4EA', status: '__ALL_IN_OFFICE__' },
+        { label: 'In Office Regular', val: Number(summary.inOfficeRegular) || 0, color: '#83D0C3', status: 'In Office' },
+        { label: 'In Office New', val: Number(summary.inOfficeNew) || 0, color: '#9FB4EA', status: 'In Office (New)' },
         { label: 'Cikarang Stock', val: Number(summary.cikarangStockUnit) || 0, color: '#F0C77F', status: '__CIKARANG__' },
         { label: 'Display / Other', val: Number(summary.otherStockUnit) || 0, color: '#A8B9CC', status: '__DISPLAY__' }
       ].filter(item => item.val > 0);
 
       const total = slices.reduce((sum, item) => sum + item.val, 0);
       if (total > 0) {
-        const cx = 90, cy = 90, radius = 57;
-        const circumference = 2 * Math.PI * radius;
-        let offset = 0;
-        const ringSegments = slices.map(item => {
-          const length = item.val / total * circumference;
-          const visibleLength = Math.max(0, length - 3.5);
-          const segment = `<circle class="chart-hit chart-donut-segment" tabindex="0" role="button"
-            data-status="${item.status}" cx="${cx}" cy="${cy}" r="${radius}"
-            fill="none" stroke="${item.color}" stroke-width="19"
-            stroke-dasharray="${visibleLength} ${circumference - visibleLength}"
-            stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})">
+        const cx = 90, cy = 90, outerRadius = 66, innerRadius = 46;
+        let angle = -Math.PI / 2;
+        const ringSegments = slices.map((item, index) => {
+          const sweep = (item.val / total) * Math.PI * 2;
+          const gap = Math.min(0.045, sweep * 0.16);
+          const start = angle + gap / 2;
+          const end = angle + sweep - gap / 2;
+          angle += sweep;
+
+          // A single SVG arc cannot draw a full 360-degree ring; use a circle for one category.
+          const shape = slices.length === 1
+            ? `<circle cx="${cx}" cy="${cy}" r="${(outerRadius + innerRadius) / 2}" fill="none" stroke="${item.color}" stroke-width="${outerRadius - innerRadius}"/>`
+            : `<path d="${donutSlicePath(cx, cy, outerRadius, outerRadius, innerRadius, innerRadius, start, end)}" fill="${item.color}"/>`;
+
+          return `<g class="chart-hit chart-donut-segment" tabindex="0" role="button"
+            data-status="${item.status}" aria-label="Filter ${esc(item.label)}">
             <title>${esc(item.label)}: ${item.val.toLocaleString('en-US')} units</title>
-          </circle>`;
-          offset += length;
-          return segment;
+            ${shape}
+          </g>`;
         }).join('');
 
         const legend = slices.map(item => `
@@ -2723,7 +3211,7 @@
           <div class="chart-donut-shell">
             <div class="chart-donut-main">
               <svg class="chart-donut-svg" viewBox="0 0 180 180" role="img" aria-label="Fleet composition doughnut chart">
-                <circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="#EEF4F8" stroke-width="19"/>
+                <circle cx="${cx}" cy="${cy}" r="${(outerRadius + innerRadius) / 2}" fill="none" stroke="#EEF4F8" stroke-width="${outerRadius - innerRadius}"/>
                 ${ringSegments}
                 <text class="donut-total" x="${cx}" y="${cy - 1}" text-anchor="middle">${total.toLocaleString('en-US')}</text>
                 <text class="donut-caption" x="${cx}" y="${cy + 17}" text-anchor="middle">TOTAL FLEET</text>
