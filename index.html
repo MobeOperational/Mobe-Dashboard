@@ -11,75 +11,128 @@
   <link rel="manifest" href="./manifest.json" />
 
   <!-- Mode Tampilan Aplikasi Mobile (Standalone) -->
-  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="theme-color" content="#F4F9FE" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MOBE Ops" />
 
-  <script src="https://www.gstatic.com/charts/loader.js"></script>
+  <!-- Minimalist Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg: #F8FAFC;
+      --bg: #F4F9FE;
+      --bg-mesh: radial-gradient(circle at 12% 8%, #E0F2FE 0%, transparent 42%),
+                 radial-gradient(circle at 88% 12%, #EFF6FF 0%, transparent 45%),
+                 #F4F9FE;
       --surface: #FFFFFF;
-      --surface-subtle: #F1F5F9;
-      --border: #E2E8F0;
-      --border-strong: #CBD5E1;
+      --surface-soft: #F8FBFF;
+      --surface-glass: rgba(255, 255, 255, 0.86);
+      --border: #E2EEF9;
+      --border-strong: #C5DEF4;
       --ink: #0F172A;
       --ink-secondary: #334155;
       --muted: #64748B;
-      --accent: #0284C7;
-      --accent-hover: #0369A1;
-      --accent-soft: #F0F9FF;
+      --sky-50: #F0F9FF;
+      --sky-100: #E0F2FE;
+      --sky-200: #BAE6FD;
+      --sky-400: #38BDF8;
+      --sky-500: #0EA5E9;
+      --sky-600: #0284C7;
       --green: #059669;
       --green-soft: #ECFDF5;
-      --red: #DC2626;
-      --red-soft: #FEF2F2;
+      --red: #E11D48;
+      --red-soft: #FFF1F2;
       --amber: #D97706;
       --amber-soft: #FFFBEB;
-      --radius: 12px;
-      --radius-sm: 8px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 4px 16px -4px rgba(15, 23, 42, 0.06);
-      --shadow-lg: 0 20px 40px -15px rgba(15, 23, 42, 0.14);
+      --radius: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-xs: 0 2px 8px rgba(14, 165, 233, 0.04);
+      --shadow-sm: 0 8px 24px -6px rgba(15, 23, 42, 0.05), 0 2px 6px rgba(14, 165, 233, 0.04);
+      --shadow-md: 0 18px 40px -12px rgba(2, 132, 199, 0.12);
+      --shadow-lg: 0 24px 48px -14px rgba(15, 23, 42, 0.14);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html {
-      -webkit-text-size-adjust: 100%;
-    }
+    html { -webkit-text-size-adjust: 100%; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-mesh);
       color: var(--ink);
       line-height: 1.5;
-      font-size: 14px;
+      font-size: 13.5px;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
+    h1, h2, h3, .font-display {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+    }
+
     .hidden { display: none !important; }
 
-    /* LOGIN VIEW */
+    /* =========================================================================
+       MOTION ANIMATIONS (BLUR-TO-SHARP, RISING CARDS, BAR GROW)
+    ========================================================================= */
+    @keyframes blurIn {
+      0% { opacity: 0; filter: blur(10px); transform: translateY(10px); }
+      100% { opacity: 1; filter: blur(0); transform: translateY(0); }
+    }
+    @keyframes riseFromDock {
+      0% { opacity: 0; transform: translateY(38px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.75); }
+    }
+
+    .anim-blur {
+      animation: blurIn 0.72s var(--ease-out-expo) both;
+    }
+    .anim-rise {
+      animation: riseFromDock 0.75s var(--ease-out-expo) both;
+    }
+    .anim-up {
+      animation: fadeSlideUp 0.6s var(--ease-out-expo) both;
+    }
+
+    /* =========================================================================
+       LOGIN PORTAL (SOFT SKY BLUE & WHITE)
+    ========================================================================= */
     .login-wrap {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: radial-gradient(circle at top right, #E0F2FE 0%, var(--bg) 55%);
+      background: radial-gradient(circle at 15% 15%, #BAE6FD 0%, transparent 40%),
+                  radial-gradient(circle at 85% 85%, #E0F2FE 0%, transparent 45%),
+                  #F4F9FE;
     }
     .login-card {
       width: 100%;
-      max-width: 400px;
-      background: var(--surface);
+      max-width: 410px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 36px 28px;
+      border-radius: 24px;
+      padding: 36px 30px;
       box-shadow: var(--shadow-lg);
+      animation: blurIn 0.65s var(--ease-out-expo) both;
     }
     .brand-row {
       display: flex;
@@ -90,22 +143,31 @@
     .brand-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: var(--ink);
+      background: linear-gradient(135deg, var(--sky-500), var(--sky-600));
       color: #FFFFFF;
-      font-weight: 700;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
       font-size: 13px;
-      padding: 6px 12px;
-      border-radius: 8px;
-      letter-spacing: 0.04em;
+      padding: 7px 14px;
+      border-radius: 10px;
+      letter-spacing: 0.05em;
     }
-    .brand-logo { height: 32px; width: auto; object-fit: contain; }
+    .brand-logo { height: 34px; width: auto; object-fit: contain; }
+    .login-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--sky-600);
+      background: var(--sky-50);
+      border: 1px solid var(--sky-200);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
     .login-title {
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       color: var(--ink);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
     .login-sub {
       font-size: 13px;
@@ -122,56 +184,58 @@
     }
     .field input {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 14px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      border-radius: 12px;
       font-size: 14px;
       color: var(--ink);
-      background: var(--bg);
+      background: var(--surface-soft);
       outline: none;
-      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+      transition: all 0.2s ease;
     }
     .field input:focus {
-      border-color: var(--accent);
-      background: var(--surface);
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+      border-color: var(--sky-400);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.16);
     }
     .remember-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
-      margin: 4px 0 20px;
+      margin: 4px 0 22px;
       cursor: pointer;
       user-select: none;
     }
-    .remember-row input { width: 15px; height: 15px; accent-color: var(--accent); }
+    .remember-row input { width: 15px; height: 15px; accent-color: var(--sky-500); }
     .err-box {
       background: var(--red-soft);
       color: var(--red);
-      border: 1px solid #FECACA;
+      border: 1px solid #FECDD3;
       padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
       font-weight: 500;
       margin-bottom: 16px;
     }
 
-    /* BUTTONS */
+    /* =========================================================================
+       BUTTONS
+    ========================================================================= */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       border: 1px solid transparent;
-      border-radius: var(--radius-sm);
+      border-radius: 12px;
       padding: 8px 14px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.18s var(--ease-out-expo);
       white-space: nowrap;
       min-height: 36px;
     }
@@ -179,56 +243,193 @@
     .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
     .btn-primary {
       width: 100%;
-      background: var(--ink);
+      background: linear-gradient(135deg, var(--sky-500), var(--sky-600));
       color: #FFFFFF;
-      min-height: 42px;
+      min-height: 44px;
       font-size: 14px;
+      box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.45);
     }
-    .btn-primary:hover:not(:disabled) { background: #1E293B; }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px -6px rgba(2, 132, 199, 0.55);
+    }
     .btn-outline {
       background: var(--surface);
       border-color: var(--border);
       color: var(--ink-secondary);
     }
     .btn-outline:hover:not(:disabled) {
-      background: var(--bg);
-      border-color: var(--border-strong);
-      color: var(--ink);
+      background: var(--sky-50);
+      border-color: var(--sky-200);
+      color: var(--sky-600);
     }
-    .btn-accent {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: #BAE6FD;
+    .btn-sky {
+      background: var(--sky-50);
+      color: var(--sky-600);
+      border-color: var(--sky-200);
     }
-    .btn-accent:hover:not(:disabled) { background: #E0F2FE; }
-    .btn-danger-ghost {
+    .btn-sky:hover:not(:disabled) {
+      background: var(--sky-100);
+    }
+    .btn-ghost {
       background: transparent;
       color: var(--muted);
-      border-color: transparent;
     }
-    .btn-danger-ghost:hover:not(:disabled) {
+    .btn-ghost:hover:not(:disabled) {
       background: var(--red-soft);
       color: var(--red);
     }
 
-    /* TOPBAR */
-    .topbar {
+    /* =========================================================================
+       APP SHELL (MINIMALIST RAIL + FLUID CONTENT)
+    ========================================================================= */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      max-width: 1480px;
+      margin: 0 auto;
+    }
+
+    .sidebar {
+      width: 224px;
+      flex-shrink: 0;
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      height: 100vh;
+      z-index: 40;
     }
-    .topbar-inner {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 12px 24px;
+    .sidebar-brand {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      padding: 4px 8px 20px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-close-btn { display: none; }
+    .nav-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 0 10px 10px;
+    }
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-tab {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+    .nav-tab-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .nav-tab svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .nav-tab:hover {
+      background: var(--sky-50);
+      color: var(--sky-600);
+    }
+    .nav-tab.active {
+      background: linear-gradient(135deg, #E0F2FE, #F0F9FF);
+      color: var(--sky-600);
+      border-color: var(--sky-200);
+      box-shadow: var(--shadow-xs);
+    }
+    .nav-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+    .nav-tab.active .nav-count {
+      background: #FFFFFF;
+      color: var(--sky-600);
+    }
+    .sidebar-foot {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .user-chip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .user-chip-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .user-chip-role {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.35);
+      backdrop-filter: blur(3px);
+      z-index: 35;
+    }
+    .sidebar-backdrop.open { display: block; }
+
+    /* MAIN WORKSPACE */
+    .main-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(244, 249, 254, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
     }
     .top-left {
       display: flex;
@@ -242,34 +443,36 @@
       justify-content: center;
       width: 36px;
       height: 36px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--surface);
+      background: #FFFFFF;
       color: var(--ink-secondary);
       cursor: pointer;
-      flex-shrink: 0;
-    }
-    .mobile-menu-btn:hover {
-      background: var(--bg);
-      color: var(--ink);
     }
     .mobile-menu-btn svg { width: 18px; height: 18px; }
-    .top-title-wrap { min-width: 0; }
-    .top-title {
-      font-size: 15px;
+    .hero-greeting {
+      font-size: 17px;
       font-weight: 700;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
+      color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .top-meta {
+    .hero-sub {
       font-size: 12px;
       color: var(--muted);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sky-500);
+      display: inline-block;
+      animation: pulseDot 2s infinite;
     }
     .top-actions {
       display: flex;
@@ -284,148 +487,36 @@
       font-size: 12px;
       font-weight: 500;
       color: var(--ink-secondary);
-      background: var(--bg);
+      background: #FFFFFF;
       border: 1px solid var(--border);
-      padding: 0 10px;
+      padding: 0 11px;
       min-height: 36px;
-      border-radius: var(--radius-sm);
+      border-radius: 12px;
       cursor: pointer;
       user-select: none;
     }
-    .auto-pill input { accent-color: var(--accent); }
+    .auto-pill input { accent-color: var(--sky-500); }
 
-    /* SIDEBAR & APP LAYOUT */
-    .app-layout {
-      max-width: 1440px;
-      margin: 0 auto;
-      display: flex;
-      align-items: flex-start;
-      min-height: calc(100vh - 61px);
-    }
-    .sidebar {
-      width: 236px;
-      flex-shrink: 0;
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      padding: 20px 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-      position: sticky;
-      top: 61px;
-      height: calc(100vh - 61px);
-      overflow-y: auto;
-    }
-    .sidebar-mobile-head {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 6px 14px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-    .sidebar-mobile-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .sidebar-section-label {
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      padding: 0 10px 10px;
-    }
-    .sidebar-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .nav-tab {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 12px;
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: var(--radius-sm);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      cursor: pointer;
-      text-align: left;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-    .nav-tab-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-    .nav-tab:hover {
-      background: var(--bg);
-      color: var(--ink);
-    }
-    .nav-tab.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: #BAE6FD;
-    }
-    .nav-tab svg { width: 16px; height: 16px; flex-shrink: 0; }
-    .nav-tab-count {
-      background: var(--surface-subtle);
-      color: var(--ink-secondary);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 1px 8px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-    .nav-tab.active .nav-tab-count {
-      background: #E0F2FE;
-      color: var(--accent);
-    }
-    .sidebar-footer {
-      padding: 12px 10px 0;
-      border-top: 1px solid var(--surface-subtle);
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-    .sidebar-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(2px);
-      -webkit-backdrop-filter: blur(2px);
-      z-index: 45;
-    }
-    .sidebar-backdrop.open { display: block; }
-
-    /* MAIN LAYOUT */
     .container {
+      padding: 24px 28px 40px;
       flex: 1;
-      min-width: 0;
-      padding: 24px 28px;
     }
     .tab-panel {
       display: none;
       flex-direction: column;
-      gap: 24px;
+      gap: 22px;
     }
-    .tab-panel.active {
-      display: flex;
-      animation: fadeSlideIn 0.18s ease-out;
-    }
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+    .tab-panel.active { display: flex; }
+
+    /* =========================================================================
+       CARDS & OVERVIEW HERO (STACKED AREA CARDS + KPI DOCK)
+    ========================================================================= */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
     }
 
     .section-head {
@@ -433,11 +524,12 @@
       flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       margin-bottom: 12px;
     }
     .section-title {
-      font-size: 14px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 14.5px;
       font-weight: 700;
       letter-spacing: -0.015em;
       color: var(--ink);
@@ -447,37 +539,122 @@
       color: var(--muted);
     }
 
-    /* CARDS */
-    .card {
-      background: var(--surface);
+    /* RISING AREA CARDS ROW */
+    .area-deck {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+      margin-bottom: -14px;
+      padding: 0 6px;
+    }
+    .area-tile {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7FBFF 100%);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
+      border-radius: 18px;
+      padding: 16px 18px;
       box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease, border-color 0.2s ease;
+    }
+    .area-tile:hover {
+      transform: translateY(-6px);
+      border-color: var(--sky-400);
+      box-shadow: var(--shadow-md);
+    }
+    .area-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .area-tile-name {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .area-tile-total {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sky-600);
+      background: var(--sky-50);
+      border: 1px solid var(--sky-100);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .area-tile-nums {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .area-tile-big {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .area-tile-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .mini-bar-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #E2EEF9;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 10px;
+    }
+    .mini-bar-active { background: var(--sky-500); height: 100%; }
+    .mini-bar-locked { background: #FB7185; height: 100%; }
+    .mini-bar-stock { background: #93C5FD; height: 100%; }
+    .area-tile-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
     }
 
-    /* KPI GRID */
-    .kpi-grid {
+    /* KPI DOCK */
+    .kpi-dock {
+      position: relative;
+      z-index: 3;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow-md);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
     }
-    .kpi-card {
-      padding: 16px 18px;
+    .kpi-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out-expo);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 8px;
     }
-    .kpi-clickable {
-      cursor: pointer;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    .kpi-item:hover {
+      background: #FFFFFF;
+      border-color: var(--sky-400);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-xs);
     }
-    .kpi-clickable:hover {
-      border-color: var(--accent);
-      box-shadow: var(--shadow-md);
-      transform: translateY(-1px);
-    }
-    .kpi-label {
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       font-size: 11px;
       font-weight: 600;
       text-transform: uppercase;
@@ -485,120 +662,228 @@
       color: var(--muted);
     }
     .kpi-val {
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-top: 8px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
       font-variant-numeric: tabular-nums;
     }
     .kpi-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
-      margin-top: 4px;
     }
-    .text-green { color: var(--green); }
-    .text-red { color: var(--red); }
-    .text-accent { color: var(--accent); }
-
-    /* CHARTS GRID */
-    .charts-grid {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 12px;
-    }
-    .chart-card {
+    .spark-row {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
+      align-items: flex-end;
+      gap: 4px;
+      height: 22px;
     }
-    .chart-card-head {
+    .spark-bar {
+      flex: 1;
+      border-radius: 4px;
+      background: var(--sky-200);
+      transition: height 0.6s var(--ease-out-expo);
+    }
+    .spark-bar.hi { background: var(--sky-500); }
+    .spark-bar.red { background: #FDA4AF; }
+    .spark-bar.red.hi { background: var(--red); }
+
+    /* ANALYTICS ROW: STRIPED DIVERGING BAR + ARC GAUGE */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 18px;
+    }
+    .striped-card-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
-    }
-    .chart-toggle-group {
-      display: inline-flex;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 2px;
-      gap: 2px;
-    }
-    .chart-toggle-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .chart-toggle-btn.active {
-      background: var(--surface);
-      color: var(--accent);
-      box-shadow: var(--shadow-sm);
-    }
-    .chart-box {
-      width: 100%;
-      height: 290px;
-    }
-
-    /* AREA GRID */
-    .area-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      align-items: flex-start;
       gap: 12px;
+      margin-bottom: 18px;
     }
-    .area-card-head {
+    .striped-metrics {
+      display: flex;
+      gap: 18px;
+    }
+    .sm-box span {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .sm-box strong {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .div-chart-wrap {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--surface-subtle);
+      justify-content: space-around;
+      gap: 14px;
+      height: 230px;
+      padding: 12px 6px 4px;
+      position: relative;
     }
-    .area-card-title { font-size: 14px; font-weight: 700; }
-    .area-stats {
+    .div-axis-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: var(--border-strong);
+      z-index: 1;
+    }
+    .div-col {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      cursor: pointer;
+    }
+    .div-half {
+      width: 100%;
+      max-width: 58px;
+      height: 44%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .div-half.top { justify-content: flex-end; padding-bottom: 5px; }
+    .div-half.bot { justify-content: flex-start; padding-top: 5px; }
+    .striped-bar {
+      width: 100%;
+      border-radius: 8px;
+      transition: height 0.85s var(--ease-out-expo), transform 0.2s ease, filter 0.2s ease;
+    }
+    .striped-bar.pos {
+      background: repeating-linear-gradient(
+        -45deg,
+        #38BDF8,
+        #38BDF8 5px,
+        #7DD3FC 5px,
+        #7DD3FC 10px
+      );
+      border: 1px solid #0EA5E9;
+    }
+    .striped-bar.neg {
+      background: repeating-linear-gradient(
+        -45deg,
+        #FDA4AF,
+        #FDA4AF 5px,
+        #FFE4E6 5px,
+        #FFE4E6 10px
+      );
+      border: 1px solid #FB7185;
+    }
+    .div-col:hover .striped-bar {
+      transform: scaleX(1.06);
+      filter: brightness(0.96);
+    }
+    .div-label {
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 90px;
+    }
+    .div-col.selected .div-label { color: var(--sky-600); }
+
+    /* ARC GAUGE CARD */
+    .gauge-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+    .gauge-svg-wrap {
+      position: relative;
+      width: 220px;
+      height: 132px;
+      margin: 8px auto 4px;
+    }
+    .gauge-center {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 8px;
+      text-align: center;
+    }
+    .gauge-pct {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .gauge-lbl {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .gauge-foot {
+      width: 100%;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      gap: 10px;
+      margin-top: 10px;
     }
-    .area-stat-box {
-      background: var(--bg);
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
+    .gf-pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: left;
     }
-    .area-stat-clickable {
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .area-stat-clickable:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-    .area-stat-box span {
+    .gf-pill span {
       display: block;
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
-      font-weight: 500;
-      margin-bottom: 2px;
+      font-weight: 600;
     }
-    .area-stat-box strong {
+    .gf-pill strong {
       font-size: 13px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
+    .action-banner {
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--sky-50);
+      border: 1px solid var(--sky-200);
+      color: var(--sky-600);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .action-banner:hover { background: var(--sky-100); }
 
-    /* TABLES */
+    /* =========================================================================
+       TABLES, BADGES, FILTERS, MOBILE CARDS
+    ========================================================================= */
     .table-card { padding: 0; overflow: hidden; }
     .table-head-bar {
-      padding: 14px 18px;
+      padding: 16px 20px;
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
@@ -620,29 +905,22 @@
     thead th {
       position: sticky;
       top: 0;
-      background: var(--bg);
+      background: var(--surface-soft);
       color: var(--muted);
-      padding: 10px 14px;
+      padding: 11px 14px;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
       z-index: 5;
     }
-    thead th.sortable {
-      cursor: pointer;
-      user-select: none;
-      transition: color 0.15s ease, background 0.15s ease;
-    }
-    thead th.sortable:hover {
-      color: var(--ink);
-      background: var(--surface-subtle);
-    }
+    thead th.sortable { cursor: pointer; user-select: none; }
+    thead th.sortable:hover { color: var(--sky-600); }
     tbody td {
       padding: 11px 14px;
-      border-bottom: 1px solid var(--surface-subtle);
+      border-bottom: 1px solid #F1F6FB;
       white-space: nowrap;
       color: var(--ink-secondary);
     }
@@ -652,124 +930,24 @@
       text-overflow: ellipsis;
     }
     tbody tr:last-child td { border-bottom: none; }
-    tbody tr:hover { background: var(--bg); }
+    tbody tr:hover { background: var(--surface-soft); }
     tbody tr.clickable-row { cursor: pointer; }
-    tbody tr.clickable-row:hover { background: var(--accent-soft); }
-    tbody tr.row-total {
-      background: var(--surface-subtle);
+    tbody tr.clickable-row:hover { background: var(--sky-50); }
+    tbody tr.row-total td {
+      background: var(--surface-soft);
       font-weight: 700;
       color: var(--ink);
-    }
-    tbody tr.row-total td { color: var(--ink); }
-    .num { text-align: right; font-variant-numeric: tabular-nums; }
-    .center { text-align: center; }
-
-    /* MINIMALIST MIS COMPACT LAYOUT */
-    .mis-shell {
-      max-width: 860px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .mis-header-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 2px 2px 4px;
-    }
-    .mis-header-title {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-    .mis-header-pills {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-    .mis-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-    }
-    .mis-pill span {
-      color: var(--muted);
-      font-weight: 500;
-    }
-    .mis-compact-card {
-      padding: 0;
-      overflow: hidden;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
-    }
-    .mis-compact-head {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--surface);
-    }
-    .mis-compact-head .section-title {
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .mis-compact-badge {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--muted);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .mis-compact-table {
-      font-size: 12px;
-    }
-    .mis-compact-table thead th {
-      padding: 8px 12px;
-      font-size: 10.5px;
-      letter-spacing: 0.05em;
-      background: #F8FAFC;
-      color: var(--muted);
-    }
-    .mis-compact-table tbody td {
-      padding: 7px 12px;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink-secondary);
-    }
-    .mis-compact-table tbody tr.row-total td {
-      background: #F8FAFC;
       border-top: 1px solid var(--border);
-      font-weight: 700;
-      color: var(--ink);
     }
-    .mis-status-cell {
-      font-weight: 500;
-      color: var(--ink);
-    }
-    .mis-sub-hint {
-      cursor: help;
-      border-bottom: 1px dotted var(--border-strong);
-    }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .text-green { color: var(--green); }
+    .text-red { color: var(--red); }
+    .text-sky { color: var(--sky-600); }
 
-    /* BADGES */
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 600;
@@ -778,16 +956,16 @@
     .b-green { background: var(--green-soft); color: var(--green); }
     .b-red { background: var(--red-soft); color: var(--red); }
     .b-amber { background: var(--amber-soft); color: var(--amber); }
-    .b-blue { background: var(--accent-soft); color: var(--accent); }
-    .b-gray { background: var(--surface-subtle); color: var(--muted); }
+    .b-blue { background: var(--sky-50); color: var(--sky-600); }
+    .b-gray { background: #F1F5F9; color: var(--muted); }
 
-    /* FILTER BAR */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
-      padding: 14px 18px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
     }
     .search-box {
       position: relative;
@@ -796,7 +974,7 @@
     }
     .search-box svg {
       position: absolute;
-      left: 11px;
+      left: 12px;
       top: 50%;
       transform: translateY(-50%);
       width: 15px;
@@ -807,21 +985,44 @@
     .filter-bar input, .filter-bar select {
       padding: 8px 12px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      border-radius: 10px;
       font-family: inherit;
       font-size: 13px;
       color: var(--ink);
-      background: var(--bg);
+      background: var(--surface-soft);
       outline: none;
       min-height: 36px;
     }
-    .search-box input { width: 100%; padding-left: 34px; }
+    .search-box input { width: 100%; padding-left: 36px; }
     .filter-bar input:focus, .filter-bar select:focus {
-      border-color: var(--accent);
-      background: var(--surface);
+      border-color: var(--sky-400);
+      background: #FFFFFF;
     }
 
-    /* MOBILE UNIT CARDS (hidden on desktop) */
+    /* MIS COMPACT */
+    .mis-shell {
+      max-width: 900px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .mis-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mis-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .mis-pill span { color: var(--muted); font-weight: 500; }
+    .mis-sub-hint { cursor: help; border-bottom: 1px dotted var(--border-strong); }
+
+    /* MOBILE CARDS */
     .mobile-unit-list { display: none; }
     .unit-card {
       padding: 14px 16px;
@@ -830,55 +1031,29 @@
       flex-direction: column;
       gap: 10px;
       cursor: pointer;
-      transition: background 0.15s ease;
     }
-    .unit-card:hover { background: var(--accent-soft); }
-    .unit-card:last-child { border-bottom: none; }
-    .uc-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
+    .unit-card:hover { background: var(--sky-50); }
+    .uc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .uc-driver { font-weight: 700; font-size: 14px; color: var(--ink); }
     .uc-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .uc-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      background: var(--bg);
+      background: var(--surface-soft);
       padding: 10px;
-      border-radius: var(--radius-sm);
+      border-radius: 10px;
     }
-    .uc-metric span {
-      display: block;
-      font-size: 10px;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .uc-metric strong {
-      font-size: 12px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      word-break: break-word;
-    }
-    .uc-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .uc-metric span { display: block; font-size: 10px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .uc-metric strong { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; word-break: break-word; }
+    .uc-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
 
-    /* DETAIL MODAL */
+    /* MODAL */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(3px);
-      -webkit-backdrop-filter: blur(3px);
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
       z-index: 60;
       display: flex;
       align-items: center;
@@ -888,12 +1063,12 @@
     .modal-card {
       width: 100%;
       max-width: 560px;
-      background: var(--surface);
+      background: #FFFFFF;
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 20px;
       box-shadow: var(--shadow-lg);
       overflow: hidden;
-      animation: fadeSlideIn 0.18s ease-out;
+      animation: fadeSlideUp 0.25s var(--ease-out-expo);
     }
     .modal-head {
       padding: 16px 20px;
@@ -903,20 +1078,19 @@
       align-items: flex-start;
       gap: 12px;
     }
-    .modal-title { font-size: 16px; font-weight: 700; color: var(--ink); }
+    .modal-title { font-family: "Plus Jakarta Sans", sans-serif; font-size: 16px; font-weight: 700; color: var(--ink); }
     .modal-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .modal-close {
-      background: var(--surface-subtle);
-      border: none;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
       width: 30px;
       height: 30px;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 18px;
       line-height: 1;
       color: var(--ink-secondary);
       cursor: pointer;
     }
-    .modal-close:hover { background: var(--border); color: var(--ink); }
     .modal-body {
       padding: 18px 20px;
       display: grid;
@@ -926,30 +1100,21 @@
       overflow-y: auto;
     }
     .modal-item {
-      background: var(--bg);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
       padding: 10px 12px;
-      border-radius: var(--radius-sm);
+      border-radius: 12px;
     }
     .modal-item.full { grid-column: span 2; }
-    .modal-item span {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 3px;
-    }
-    .modal-item strong {
-      font-size: 13px;
-      color: var(--ink);
-      word-break: break-word;
-    }
+    .modal-item span { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 3px; }
+    .modal-item strong { font-size: 13px; color: var(--ink); word-break: break-word; }
     .modal-foot {
       padding: 14px 20px;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: flex-end;
       gap: 8px;
-      background: var(--bg);
+      background: var(--surface-soft);
     }
 
     /* TOAST */
@@ -960,8 +1125,8 @@
       background: var(--ink);
       color: #FFFFFF;
       padding: 10px 16px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
+      border-radius: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       box-shadow: var(--shadow-lg);
       z-index: 70;
@@ -969,54 +1134,36 @@
     }
     .toast.error { background: var(--red); }
 
-    /* RESPONSIVE MOBILE BREAKPOINTS */
-    @media (max-width: 1024px) {
-      .charts-grid { grid-template-columns: 1fr; }
+    /* RESPONSIVE */
+    @media (max-width: 1100px) {
+      .kpi-dock { grid-template-columns: repeat(2, 1fr); }
+      .analytics-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 768px) {
-      .topbar-inner {
-        padding: 12px 16px;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-      }
-      .mobile-menu-btn { display: inline-flex; }
-      .top-actions {
-        width: 100%;
-        justify-content: space-between;
-        overflow-x: auto;
-      }
-      .auto-pill { padding: 0 8px; font-size: 11px; }
-      .btn { padding: 8px 10px; font-size: 12px; }
-      .app-layout { display: block; }
+      .app-shell { display: block; }
       .sidebar {
         position: fixed;
         top: 0;
         left: 0;
         bottom: 0;
-        height: 100vh;
-        width: 260px;
-        z-index: 50;
+        width: 264px;
         transform: translateX(-100%);
-        transition: transform 0.22s ease;
+        transition: transform 0.25s var(--ease-out-expo);
         box-shadow: var(--shadow-lg);
-        padding: 16px 12px;
       }
       .sidebar.open { transform: translateX(0); }
-      .sidebar-mobile-head { display: flex; }
-      .container { padding: 16px; }
-      .tab-panel { gap: 18px; }
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .kpi-card { padding: 14px; }
+      .sidebar-close-btn { display: inline-flex; }
+      .mobile-menu-btn { display: inline-flex; }
+      .topbar { padding: 12px 16px; flex-direction: column; align-items: stretch; gap: 10px; }
+      .top-actions { width: 100%; justify-content: space-between; overflow-x: auto; }
+      .container { padding: 16px 14px 32px; }
+      .area-deck { margin-bottom: 0; padding: 0; grid-template-columns: 1fr; }
+      .kpi-dock { grid-template-columns: repeat(2, 1fr); padding: 12px; gap: 10px; }
       .kpi-val { font-size: 18px; }
-      .area-grid { grid-template-columns: 1fr; }
-      .chart-box { height: 250px; }
-      .filter-bar { padding: 12px 14px; gap: 8px; }
+      .filter-bar { padding: 12px 14px; }
       .search-box { min-width: 100%; }
       .filter-bar select { flex: 1; }
-      /* Prevent iOS Safari auto-zoom on inputs */
       .field input, .filter-bar input, .filter-bar select { font-size: 16px; }
-      /* Switch Fleet Directory & Driver DB to mobile card view */
       .desktop-unit-table { display: none; }
       .mobile-unit-list { display: block; }
       .modal-body { grid-template-columns: 1fr; }
@@ -1030,10 +1177,14 @@
   <section id="loginPortal" class="login-wrap">
     <div class="login-card">
       <div class="brand-row">
-        <div id="loginLogoBox"><img src="./logo_mobe-removebg-preview.png" alt="MOBE Logo" class="brand-logo" onerror="this.parentElement.innerHTML='<span class=\'brand-badge\'>MOBE</span>'" /></div>
+        <div id="loginLogoBox">
+          <img src="./logo_mobe-removebg-preview.png" alt="MOBE Logo" class="brand-logo"
+               onerror="this.parentElement.innerHTML='<span class=\'brand-badge\'>MOBE</span>'" />
+        </div>
+        <span class="login-pill">EV Operations</span>
       </div>
       <h1 class="login-title">Fleet Operations Portal</h1>
-      <p id="loginPortalTitle" class="login-sub">Sign in to access EV rental &amp; collection metrics</p>
+      <p id="loginPortalTitle" class="login-sub">Sign in to monitor MOBE &amp; DTJ rental metrics</p>
 
       <form onsubmit="handleLogin(event)">
         <div class="field">
@@ -1054,327 +1205,345 @@
     </div>
   </section>
 
-  <!-- DASHBOARD -->
+  <!-- DASHBOARD APP -->
   <div id="dashboardApp" class="hidden">
-    <header class="topbar">
-      <div class="topbar-inner">
-        <div class="top-left">
-          <button class="mobile-menu-btn" onclick="toggleMobileSidebar()" aria-label="Open navigation menu">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-          </button>
-          <div id="headerLogoBox"><img src="./logo_mobe-removebg-preview.png" alt="MOBE Logo" class="brand-logo" onerror="this.parentElement.innerHTML='<span class=\'brand-badge\'>MOBE</span>'" /></div>
-          <div class="top-title-wrap">
-            <div id="topbarTitle" class="top-title">MOBE EV Rental — Operations Dashboard</div>
-            <div class="top-meta">
-              <span id="lastSyncLabel">Syncing...</span>
-              <span>&bull;</span>
-              <span id="userBadge">-</span>
-            </div>
-          </div>
-        </div>
-        <div class="top-actions">
-          <label class="auto-pill" title="Refresh automatically every 60 seconds">
-            <input id="autoSyncToggle" type="checkbox" checked onchange="toggleAutoSync()" />
-            Auto 60s
-          </label>
-          <button onclick="syncData(true)" class="btn btn-accent">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
-            Sync
-          </button>
-          <button onclick="exportCSV()" class="btn btn-outline">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            CSV
-          </button>
-          <button onclick="handleLogout()" class="btn btn-danger-ghost" title="Sign Out">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-            Sign Out
-          </button>
-        </div>
-      </div>
-    </header>
-
     <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="closeMobileSidebar()"></div>
 
-    <div class="app-layout">
-      <!-- SIDEBAR MENU -->
-      <aside id="sidebarNav" class="sidebar" aria-label="Dashboard navigation menu">
+    <div class="app-shell">
+      <!-- SIDEBAR -->
+      <aside id="sidebarNav" class="sidebar" aria-label="Dashboard navigation">
         <div>
-          <div class="sidebar-mobile-head">
-            <span class="sidebar-mobile-title">Dashboard Menu</span>
-            <button class="modal-close" onclick="closeMobileSidebar()" aria-label="Close menu">&times;</button>
+          <div class="sidebar-brand">
+            <div id="headerLogoBox">
+              <img src="./logo_mobe-removebg-preview.png" alt="MOBE Logo" class="brand-logo"
+                   onerror="this.parentElement.innerHTML='<span class=\'brand-badge\'>MOBE</span>'" />
+            </div>
+            <button class="modal-close sidebar-close-btn" onclick="closeMobileSidebar()" aria-label="Close">&times;</button>
           </div>
-          <div class="sidebar-section-label">Navigation</div>
+
+          <div class="nav-label">Workspace</div>
           <nav class="sidebar-nav">
             <button id="navBtn-overview" class="nav-tab active" onclick="switchTab('overview')">
               <span class="nav-tab-left">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-                <span>Overview &amp; Area</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+                <span>Overview</span>
               </span>
             </button>
             <button id="navBtn-mis" class="nav-tab" onclick="switchTab('mis')">
               <span class="nav-tab-left">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
                 <span>MIS Report</span>
               </span>
             </button>
             <button id="navBtn-directory" class="nav-tab" onclick="switchTab('directory')">
               <span class="nav-tab-left">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
                 <span>Fleet Directory</span>
               </span>
-              <span id="navUnitCount" class="nav-tab-count">0</span>
+              <span id="navUnitCount" class="nav-count">0</span>
             </button>
             <button id="navBtn-drivers" class="nav-tab" onclick="switchTab('drivers')">
               <span class="nav-tab-left">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 <span>Driver Database</span>
               </span>
-              <span id="navDriverCount" class="nav-tab-count">0</span>
+              <span id="navDriverCount" class="nav-count">0</span>
             </button>
           </nav>
         </div>
-        <div class="sidebar-footer">
-          <div>MOBE &amp; DTJ Operations</div>
-          <div>Click any KPI or chart to filter units.</div>
+
+        <div class="sidebar-foot">
+          <div class="user-chip">
+            <div id="userChipName" class="user-chip-name">-</div>
+            <div id="userChipRole" class="user-chip-role">-</div>
+          </div>
+          <button onclick="handleLogout()" class="btn btn-ghost" style="width:100%;justify-content:flex-start;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Sign Out
+          </button>
         </div>
       </aside>
 
-      <main class="container">
-        <!-- TAB 1: OVERVIEW & AREA -->
-        <div id="tab-overview" class="tab-panel active">
-          <section>
-            <div class="section-head">
-              <div class="section-title">Executive Overview</div>
-              <div id="sheetUpdatedInfo" class="section-sub">Source: Simple Daily Tracker</div>
-            </div>
-            <div id="kpiGrid" class="kpi-grid"></div>
-          </section>
-
-          <section>
-            <div class="section-head">
-              <div class="section-title">Interactive Fleet Visualization</div>
-              <div class="section-sub">Hover for details or click a chart to filter Fleet Directory</div>
-            </div>
-            <div class="charts-grid">
-              <div class="card chart-card">
-                <div class="chart-card-head">
-                  <div>
-                    <div class="section-title">Unit Status Comparison by Area</div>
-                    <div class="section-sub">Active, Locked, In Office &amp; Cikarang Stock</div>
-                  </div>
-                  <div class="chart-toggle-group" role="group" aria-label="Area chart display mode">
-                    <button id="btnChartStacked" class="chart-toggle-btn active" onclick="setAreaChartMode(true)">Stacked</button>
-                    <button id="btnChartGrouped" class="chart-toggle-btn" onclick="setAreaChartMode(false)">Grouped</button>
-                  </div>
-                </div>
-                <div id="areaComparisonChart" class="chart-box"></div>
-              </div>
-              <div class="card chart-card">
-                <div class="chart-card-head">
-                  <div>
-                    <div class="section-title">Total Fleet Composition</div>
-                    <div class="section-sub">Click a slice to filter by status</div>
-                  </div>
-                </div>
-                <div id="fleetCompositionChart" class="chart-box"></div>
+      <!-- MAIN AREA -->
+      <div class="main-wrap">
+        <header class="topbar">
+          <div class="top-left">
+            <button class="mobile-menu-btn" onclick="toggleMobileSidebar()" aria-label="Menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <div>
+              <div id="topbarTitle" class="hero-greeting anim-blur">MOBE EV Rental — Operations Dashboard</div>
+              <div class="hero-sub">
+                <span class="live-dot"></span>
+                <span id="lastSyncLabel">Syncing...</span>
+                <span>&bull;</span>
+                <span id="sheetUpdatedInfo">Simple Daily Tracker</span>
               </div>
             </div>
-          </section>
-
-          <section>
-            <div class="section-head">
-              <div class="section-title">Performance by Area</div>
-              <div class="section-sub">Click a status on an area card to filter units</div>
-            </div>
-            <div id="areaGrid" class="area-grid"></div>
-          </section>
-
-          <section class="card table-card">
-            <div class="table-head-bar">
-              <div>
-                <div class="section-title">In Office &amp; Cikarang Stock Breakdown</div>
-                <div class="section-sub">Click an area row to view non-deployed units in Fleet Directory</div>
-              </div>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Area / Entity</th>
-                    <th class="num">In Office (Regular)</th>
-                    <th class="num">In Office (New Unit)</th>
-                    <th class="num">Total In Office</th>
-                    <th class="num">Cikarang Stock</th>
-                    <th class="num">Display / Other</th>
-                    <th class="num">Total Non-Deployed</th>
-                  </tr>
-                </thead>
-                <tbody id="stockBreakdownBody"></tbody>
-              </table>
-            </div>
-          </section>
-        </div>
-
-        <!-- TAB 2: FLEET DIRECTORY -->
-        <div id="tab-directory" class="tab-panel">
-          <section id="fleetDirectorySection" class="card table-card">
-            <div class="table-head-bar">
-              <div>
-                <div class="section-title">Fleet &amp; Billing Directory</div>
-                <div id="tableCountMeta" class="section-sub">0 units displayed</div>
-              </div>
-              <div id="filteredOutTotal" class="section-title text-red"></div>
-            </div>
-
-            <div class="filter-bar" style="border-bottom: 1px solid var(--border);">
-              <div class="search-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input id="searchInput" type="text" oninput="renderTable()" placeholder="Search driver, plate number, or note..." />
-              </div>
-              <select id="areaFilter" onchange="renderTable()">
-                <option value="">All Areas</option>
-              </select>
-              <select id="statusFilter" onchange="renderTable()">
-                <option value="">All Statuses</option>
-              </select>
-              <button onclick="resetFilters()" class="btn btn-outline">Reset</button>
-            </div>
-
-            <!-- DESKTOP TABLE -->
-            <div class="table-wrap desktop-unit-table">
-              <table>
-                <thead>
-                  <tr>
-                    <th>No</th>
-                    <th>Area</th>
-                    <th class="sortable" onclick="sortTable('driverName')">Driver Name <span id="sort-driverName"></span></th>
-                    <th>Plate Number</th>
-                    <th>Bike Status</th>
-                    <th class="num sortable" onclick="sortTable('daysRent')">Days Rent <span id="sort-daysRent"></span></th>
-                    <th class="num sortable" onclick="sortTable('totalBilled')">Total Billed <span id="sort-totalBilled"></span></th>
-                    <th class="num sortable" onclick="sortTable('totalCollected')">Total Collected <span id="sort-totalCollected"></span></th>
-                    <th class="num sortable" onclick="sortTable('totalOutstanding')">Outstanding <span id="sort-totalOutstanding"></span></th>
-                    <th class="num sortable" onclick="sortTable('daysOutstanding')">Days Out <span id="sort-daysOutstanding"></span></th>
-                    <th>Action Note</th>
-                  </tr>
-                </thead>
-                <tbody id="unitTableBody"></tbody>
-              </table>
-            </div>
-
-            <!-- MOBILE CARD LIST -->
-            <div id="mobileUnitList" class="mobile-unit-list"></div>
-          </section>
-        </div>
-
-        <!-- TAB 3: MIS REPORT -->
-        <div id="tab-mis" class="tab-panel">
-          <div id="misEmptyState" class="card hidden" style="text-align:center;color:var(--muted);padding:36px;">
-            MIS tab data is not available in the spreadsheet yet.
           </div>
+          <div class="top-actions">
+            <label class="auto-pill" title="Auto refresh every 60 seconds">
+              <input id="autoSyncToggle" type="checkbox" checked onchange="toggleAutoSync()" />
+              Auto 60s
+            </label>
+            <button onclick="syncData(true)" class="btn btn-sky">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+              Sync
+            </button>
+            <button onclick="exportCSV()" class="btn btn-outline">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              CSV
+            </button>
+          </div>
+        </header>
 
-          <div id="misContentShell" class="mis-shell hidden">
-            <div class="mis-header-bar">
-              <div class="mis-header-title">Management Information Summary</div>
-              <div class="mis-header-pills">
-                <div class="mis-pill"><span>Source</span> MIS</div>
-                <div id="misPillDate" class="mis-pill"><span>Date</span> -</div>
-                <div id="misPillCurr" class="mis-pill"><span>Currency</span> IDR</div>
+        <main class="container">
+          <!-- TAB 1: OVERVIEW -->
+          <div id="tab-overview" class="tab-panel active">
+            <!-- RISING AREA CARDS + KPI DOCK -->
+            <section>
+              <div id="areaDeck" class="area-deck"></div>
+              <div id="kpiDock" class="kpi-dock"></div>
+            </section>
+
+            <!-- ANALYTICS: STRIPED DIVERGING BAR + ARC GAUGE -->
+            <section class="analytics-grid">
+              <div class="card anim-up" style="animation-delay: 0.12s;">
+                <div class="striped-card-head">
+                  <div>
+                    <div class="section-title">Collected vs Outstanding by Area</div>
+                    <div id="stripedSubtitle" class="section-sub">Hover or click an area bar to inspect &amp; filter units</div>
+                  </div>
+                  <div class="striped-metrics">
+                    <div class="sm-box">
+                      <span>Collected</span>
+                      <strong id="focusCollected" class="text-sky">-</strong>
+                    </div>
+                    <div class="sm-box">
+                      <span>Outstanding</span>
+                      <strong id="focusOutstanding" class="text-red">-</strong>
+                    </div>
+                  </div>
+                </div>
+                <div id="stripedChart" class="div-chart-wrap"></div>
               </div>
-            </div>
 
-            <section id="misFleetSection" class="card mis-compact-card hidden">
-              <div class="mis-compact-head">
-                <div class="section-title">A. Fleet Status Breakdown</div>
-                <span class="mis-compact-badge">Hover area counts for Regular / Overdue details</span>
+              <div class="card gauge-card anim-up" style="animation-delay: 0.2s;">
+                <div style="width:100%;text-align:left;">
+                  <div class="section-title">Collection Efficiency</div>
+                  <div class="section-sub">Overall collected vs billed performance</div>
+                </div>
+                <div class="gauge-svg-wrap">
+                  <svg viewBox="0 0 220 130" width="220" height="130">
+                    <defs>
+                      <linearGradient id="skyGaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#7DD3FC" />
+                        <stop offset="100%" stop-color="#0284C7" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M 22 115 A 88 88 0 0 1 198 115" fill="none" stroke="#E2EEF9" stroke-width="16" stroke-linecap="round" />
+                    <path id="gaugeArcPath" d="M 22 115 A 88 88 0 0 1 198 115" fill="none" stroke="url(#skyGaugeGrad)" stroke-width="16" stroke-linecap="round"
+                          stroke-dasharray="276.5" stroke-dashoffset="276.5" style="transition: stroke-dashoffset 1s cubic-bezier(0.16, 1, 0.3, 1);" />
+                  </svg>
+                  <div class="gauge-center">
+                    <div id="gaugePct" class="gauge-pct">0%</div>
+                    <div class="gauge-lbl">Collection Rate</div>
+                  </div>
+                </div>
+                <div class="gauge-foot">
+                  <div class="gf-pill">
+                    <span>Total Billed</span>
+                    <strong id="gaugeBilled">-</strong>
+                  </div>
+                  <div class="gf-pill">
+                    <span>Outstanding</span>
+                    <strong id="gaugeOut" class="text-red">-</strong>
+                  </div>
+                </div>
+                <button id="lockedReviewBtn" class="action-banner" onclick="applyQuickFilter('', '__LOCKED__')">
+                  <span>Review Locked Units</span>
+                  <span id="lockedReviewCount">0 units &rsaquo;</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- NON-DEPLOYED STOCK BREAKDOWN -->
+            <section class="card table-card anim-up" style="animation-delay: 0.28s;">
+              <div class="table-head-bar">
+                <div>
+                  <div class="section-title">In Office &amp; Cikarang Stock Breakdown</div>
+                  <div class="section-sub">Click an area row to filter In Office units</div>
+                </div>
               </div>
               <div class="table-wrap">
-                <table class="mis-compact-table">
+                <table>
                   <thead>
                     <tr>
-                      <th>Status</th>
-                      <th class="num">Jabo</th>
-                      <th class="num">DTJ</th>
-                      <th class="num">Bali</th>
-                      <th class="num">Total</th>
-                      <th class="num">Share</th>
+                      <th>Area / Entity</th>
+                      <th class="num">In Office (Regular)</th>
+                      <th class="num">In Office (New Unit)</th>
+                      <th class="num">Total In Office</th>
+                      <th class="num">Cikarang Stock</th>
+                      <th class="num">Display / Other</th>
+                      <th class="num">Total Non-Deployed</th>
                     </tr>
                   </thead>
-                  <tbody id="misFleetBody"></tbody>
-                </table>
-              </div>
-            </section>
-
-            <section id="misCommercialSection" class="card mis-compact-card hidden">
-              <div class="mis-compact-head">
-                <div class="section-title">B. Commercial &amp; Receivable Summary</div>
-                <span class="mis-compact-badge">Financial Summary by Area</span>
-              </div>
-              <div class="table-wrap">
-                <table class="mis-compact-table">
-                  <thead id="misCommercialHead"></thead>
-                  <tbody id="misCommercialBody"></tbody>
+                  <tbody id="stockBreakdownBody"></tbody>
                 </table>
               </div>
             </section>
           </div>
-        </div>
 
-        <!-- TAB 4: DRIVER DATABASE -->
-        <div id="tab-drivers" class="tab-panel">
-          <section class="card table-card">
-            <div class="table-head-bar">
-              <div>
-                <div class="section-title">Driver Database (Active &amp; Locked w/ Customer)</div>
-                <div id="driverCountMeta" class="section-sub">0 drivers displayed (click a row for full details)</div>
+          <!-- TAB 2: MIS REPORT -->
+          <div id="tab-mis" class="tab-panel">
+            <div id="misEmptyState" class="card hidden" style="text-align:center;color:var(--muted);padding:36px;">
+              MIS tab data is not available in the spreadsheet yet.
+            </div>
+            <div id="misContentShell" class="mis-shell hidden">
+              <div class="section-head" style="margin-bottom:0;">
+                <div class="section-title" style="font-size:16px;">Management Information Summary</div>
+                <div class="mis-pills">
+                  <div class="mis-pill"><span>Source</span> MIS</div>
+                  <div id="misPillDate" class="mis-pill"><span>Date</span> -</div>
+                  <div id="misPillCurr" class="mis-pill"><span>Currency</span> IDR</div>
+                </div>
               </div>
-              <div id="driverSourceMeta" class="section-sub"></div>
-            </div>
 
-            <div class="filter-bar" style="border-bottom: 1px solid var(--border);">
-              <div class="search-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input id="driverSearchInput" type="text" oninput="renderDriverTable()" placeholder="Search driver name, phone, NIK, address, or plate number..." />
+              <section id="misFleetSection" class="card table-card hidden">
+                <div class="table-head-bar">
+                  <div class="section-title">A. Fleet Status Breakdown</div>
+                  <div class="section-sub">Hover area counts for Regular / Overdue details</div>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Status</th>
+                        <th class="num">Jabo</th>
+                        <th class="num">DTJ</th>
+                        <th class="num">Bali</th>
+                        <th class="num">Total</th>
+                        <th class="num">Share</th>
+                      </tr>
+                    </thead>
+                    <tbody id="misFleetBody"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section id="misCommercialSection" class="card table-card hidden">
+                <div class="table-head-bar">
+                  <div class="section-title">B. Commercial &amp; Receivable Summary</div>
+                  <div class="section-sub">Financial Summary by Area</div>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead id="misCommercialHead"></thead>
+                    <tbody id="misCommercialBody"></tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- TAB 3: FLEET DIRECTORY -->
+          <div id="tab-directory" class="tab-panel">
+            <section class="card table-card">
+              <div class="table-head-bar">
+                <div>
+                  <div class="section-title">Fleet &amp; Billing Directory</div>
+                  <div id="tableCountMeta" class="section-sub">0 units displayed</div>
+                </div>
+                <div id="filteredOutTotal" class="section-title text-red"></div>
               </div>
-              <select id="driverSourceFilter" onchange="renderDriverTable()">
-                <option value="">All Databases</option>
-                <option value="MOBE">MOBE (mobe-database)</option>
-                <option value="DTJ">DTJ (dtj-database)</option>
-              </select>
-              <select id="driverStatusFilter" onchange="renderDriverTable()">
-                <option value="">All Statuses</option>
-              </select>
-              <button onclick="resetDriverFilters()" class="btn btn-outline">Reset</button>
-            </div>
+              <div class="filter-bar">
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input id="searchInput" type="text" oninput="renderTable()" placeholder="Search driver, plate number, or note..." />
+                </div>
+                <select id="areaFilter" onchange="renderTable()">
+                  <option value="">All Areas</option>
+                </select>
+                <select id="statusFilter" onchange="renderTable()">
+                  <option value="">All Statuses</option>
+                </select>
+                <button onclick="resetFilters()" class="btn btn-outline">Reset</button>
+              </div>
+              <div class="table-wrap desktop-unit-table">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>No</th>
+                      <th>Area</th>
+                      <th class="sortable" onclick="sortTable('driverName')">Driver Name <span id="sort-driverName"></span></th>
+                      <th>Plate Number</th>
+                      <th>Bike Status</th>
+                      <th class="num sortable" onclick="sortTable('daysRent')">Days Rent <span id="sort-daysRent"></span></th>
+                      <th class="num sortable" onclick="sortTable('totalBilled')">Total Billed <span id="sort-totalBilled"></span></th>
+                      <th class="num sortable" onclick="sortTable('totalCollected')">Total Collected <span id="sort-totalCollected"></span></th>
+                      <th class="num sortable" onclick="sortTable('totalOutstanding')">Outstanding <span id="sort-totalOutstanding"></span></th>
+                      <th class="num sortable" onclick="sortTable('daysOutstanding')">Days Out <span id="sort-daysOutstanding"></span></th>
+                      <th>Action Note</th>
+                    </tr>
+                  </thead>
+                  <tbody id="unitTableBody"></tbody>
+                </table>
+              </div>
+              <div id="mobileUnitList" class="mobile-unit-list"></div>
+            </section>
+          </div>
 
-            <!-- DESKTOP DRIVER TABLE -->
-            <div class="table-wrap desktop-unit-table">
-              <table>
-                <thead>
-                  <tr>
-                    <th>No</th>
-                    <th>Database</th>
-                    <th class="sortable" onclick="sortDriverTable('driverName')">Driver Name <span id="dsort-driverName"></span></th>
-                    <th>Phone</th>
-                    <th>NIK</th>
-                    <th>Address</th>
-                    <th>Plate Number</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody id="driverTableBody"></tbody>
-              </table>
-            </div>
-
-            <!-- MOBILE DRIVER CARD LIST -->
-            <div id="mobileDriverList" class="mobile-unit-list"></div>
-          </section>
-        </div>
-      </main>
+          <!-- TAB 4: DRIVER DATABASE -->
+          <div id="tab-drivers" class="tab-panel">
+            <section class="card table-card">
+              <div class="table-head-bar">
+                <div>
+                  <div class="section-title">Driver Database (Active &amp; Locked w/ Customer)</div>
+                  <div id="driverCountMeta" class="section-sub">0 drivers displayed</div>
+                </div>
+                <div id="driverSourceMeta" class="section-sub"></div>
+              </div>
+              <div class="filter-bar">
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input id="driverSearchInput" type="text" oninput="renderDriverTable()" placeholder="Search driver name, phone, NIK, address, or plate..." />
+                </div>
+                <select id="driverSourceFilter" onchange="renderDriverTable()">
+                  <option value="">All Databases</option>
+                  <option value="MOBE">MOBE (mobe-database)</option>
+                  <option value="DTJ">DTJ (dtj-database)</option>
+                </select>
+                <select id="driverStatusFilter" onchange="renderDriverTable()">
+                  <option value="">All Statuses</option>
+                </select>
+                <button onclick="resetDriverFilters()" class="btn btn-outline">Reset</button>
+              </div>
+              <div class="table-wrap desktop-unit-table">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>No</th>
+                      <th>Database</th>
+                      <th class="sortable" onclick="sortDriverTable('driverName')">Driver Name <span id="dsort-driverName"></span></th>
+                      <th>Phone</th>
+                      <th>NIK</th>
+                      <th>Address</th>
+                      <th>Plate Number</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="driverTableBody"></tbody>
+                </table>
+              </div>
+              <div id="mobileDriverList" class="mobile-unit-list"></div>
+            </section>
+          </div>
+        </main>
+      </div>
     </div>
   </div>
 
-  <!-- DETAIL MODAL (UNIT & DRIVER) -->
+  <!-- DETAIL MODAL -->
   <div id="unitModal" class="modal-backdrop hidden" onclick="closeUnitModal(event)">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-head">
@@ -1387,7 +1556,7 @@
       <div id="modalBody" class="modal-body"></div>
       <div class="modal-foot">
         <button id="modalCopyBtn" class="btn btn-outline" onclick="copyModalPlate()">Copy Plate</button>
-        <button class="btn btn-accent" onclick="closeUnitModal()">Close</button>
+        <button class="btn btn-sky" onclick="closeUnitModal()">Close</button>
       </div>
     </div>
   </div>
@@ -1395,9 +1564,6 @@
   <div id="toast" class="toast hidden"></div>
 
   <script>
-    // =========================================================================
-    // KONFIGURASI API BACKEND (TEMPEL URL /exec DARI GOOGLE APPS SCRIPT DI SINI)
-    // =========================================================================
     const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbx3dx_soXP3jMdQlI3SCjvMTKec0aQJNEwvWvGMa17khXwcCsf1smUnDdXsmFRfroKe/exec';
     const STORAGE_KEY = 'mobe_portal_session';
 
@@ -1410,23 +1576,6 @@
     let currentFilteredRows = [];
     let currentFilteredDrivers = [];
     let modalPlateText = '';
-    let chartsReady = false;
-    let areaChartStacked = true;
-    let chartResizeTimer = null;
-
-    if (typeof google !== 'undefined' && google.charts) {
-      google.charts.load('current', { packages: ['corechart'] });
-      google.charts.setOnLoadCallback(() => {
-        chartsReady = true;
-        if (appData && activeTab === 'overview') renderCharts();
-      });
-    }
-
-    window.addEventListener('resize', () => {
-      if (!chartsReady || !appData || activeTab !== 'overview') return;
-      clearTimeout(chartResizeTimer);
-      chartResizeTimer = setTimeout(() => renderCharts(), 180);
-    });
 
     function getSavedSession() {
       const raw = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
@@ -1450,67 +1599,51 @@
     function clearSession() {
       localStorage.removeItem(STORAGE_KEY);
       sessionStorage.removeItem(STORAGE_KEY);
-      localStorage.removeItem('mobe_portal_user');
-      sessionStorage.removeItem('mobe_portal_user');
       currentSession = null;
     }
 
     async function callGasApi(action, payload = {}) {
-      if (!GAS_API_URL || GAS_API_URL.includes('PASTE_URL')) {
-        throw new Error('GAS_API_URL belum diisi dengan URL /exec dari Google Apps Script.');
-      }
       const token = currentSession ? currentSession.token : '';
       const response = await fetch(GAS_API_URL, {
         method: 'POST',
         redirect: 'follow',
-        headers: {
-          'Content-Type': 'text/plain;charset=utf-8'
-        },
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ action, payload, token })
       });
-
       const text = await response.text();
-      try {
-        return JSON.parse(text);
-      } catch (err) {
-        throw new Error('Respons server bukan JSON valid. Periksa URL /exec dan status deployment GAS.');
-      }
+      try { return JSON.parse(text); }
+      catch (err) { throw new Error('Invalid JSON response from GAS backend.'); }
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
       try {
         const res = await callGasApi('getPublicPortalInfo');
         if (res && res.success && res.data) {
-          const info = res.data;
-          if (info.portalName) document.getElementById('loginPortalTitle').textContent = info.portalName;
-          if (info.logoDataUrl) applyLogos(info.logoDataUrl);
+          if (res.data.portalName) document.getElementById('loginPortalTitle').textContent = res.data.portalName;
+          if (res.data.logoDataUrl) applyLogos(res.data.logoDataUrl);
         }
-      } catch (e) {
-        console.warn('Gagal memuat info portal:', e.message);
-      }
+      } catch (e) {}
 
       const saved = getSavedSession();
       if (saved) {
         currentSession = saved;
         try {
           const check = await callGasApi('checkSession');
-          if (check && check.success && check.user) {
-            openDashboard(check.user);
-          } else {
-            clearSession();
-          }
-        } catch (e) {
-          clearSession();
-        }
+          if (check && check.success && check.user) openDashboard(check.user);
+          else clearSession();
+        } catch (e) { clearSession(); }
       }
     });
 
+    function applyLogos(dataUrl) {
+      if (!dataUrl) return;
+      document.getElementById('loginLogoBox').innerHTML = `<img src="${dataUrl}" alt="MOBE Logo" class="brand-logo" />`;
+      document.getElementById('headerLogoBox').innerHTML = `<img src="${dataUrl}" alt="MOBE Logo" class="brand-logo" />`;
+    }
+
     function toggleMobileSidebar() {
-      const sidebar = document.getElementById('sidebarNav');
-      const backdrop = document.getElementById('sidebarBackdrop');
-      const isOpen = sidebar.classList.contains('open');
-      sidebar.classList.toggle('open', !isOpen);
-      backdrop.classList.toggle('open', !isOpen);
+      document.getElementById('sidebarNav').classList.toggle('open');
+      document.getElementById('sidebarBackdrop').classList.toggle('open');
     }
 
     function closeMobileSidebar() {
@@ -1523,21 +1656,11 @@
       closeMobileSidebar();
       document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.remove('active'));
       document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
-
-      const activeBtn = document.getElementById('navBtn-' + tabName);
-      const activePanel = document.getElementById('tab-' + tabName);
-      if (activeBtn) activeBtn.classList.add('active');
-      if (activePanel) activePanel.classList.add('active');
-      if (tabName === 'overview' && appData && chartsReady) {
-        setTimeout(() => renderCharts(), 50);
-      }
+      const btn = document.getElementById('navBtn-' + tabName);
+      const panel = document.getElementById('tab-' + tabName);
+      if (btn) btn.classList.add('active');
+      if (panel) panel.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function applyLogos(dataUrl) {
-      if (!dataUrl) return;
-      document.getElementById('loginLogoBox').innerHTML = `<img src="${dataUrl}" alt="MOBE Logo" class="brand-logo" />`;
-      document.getElementById('headerLogoBox').innerHTML = `<img src="${dataUrl}" alt="MOBE Logo" class="brand-logo" />`;
     }
 
     async function handleLogin(e) {
@@ -1548,17 +1671,16 @@
       btn.disabled = true;
       btn.textContent = 'Signing in...';
 
-      const u = document.getElementById('inputUser').value;
-      const p = document.getElementById('inputPass').value;
-      const remember = document.getElementById('rememberMe').checked;
-
       try {
-        const res = await callGasApi('login', { username: u, password: p });
+        const res = await callGasApi('login', {
+          username: document.getElementById('inputUser').value,
+          password: document.getElementById('inputPass').value
+        });
         btn.disabled = false;
         btn.textContent = 'Sign In';
 
         if (res && res.success && res.token && res.user) {
-          saveSession(res.user, res.token, remember);
+          saveSession(res.user, res.token, document.getElementById('rememberMe').checked);
           openDashboard(res.user);
         } else {
           errBox.textContent = (res && res.message) || 'Sign in failed.';
@@ -1575,24 +1697,19 @@
     function openDashboard(user) {
       document.getElementById('loginPortal').classList.add('hidden');
       document.getElementById('dashboardApp').classList.remove('hidden');
-      document.getElementById('userBadge').textContent = `${user.name} (${user.role})`;
+      document.getElementById('userChipName').textContent = user.name || 'User';
+      document.getElementById('userChipRole').textContent = user.role || 'Staff';
       syncData(false);
     }
 
     async function handleLogout(reasonMsg) {
       stopAutoSync();
-      try {
-        if (currentSession && currentSession.token) {
-          await callGasApi('logout');
-        }
-      } catch (e) {}
-
+      try { if (currentSession && currentSession.token) await callGasApi('logout'); } catch (e) {}
       clearSession();
       appData = null;
       document.getElementById('dashboardApp').classList.add('hidden');
       document.getElementById('loginPortal').classList.remove('hidden');
       document.getElementById('inputPass').value = '';
-
       const errBox = document.getElementById('loginError');
       if (typeof reasonMsg === 'string' && reasonMsg) {
         errBox.textContent = reasonMsg;
@@ -1606,29 +1723,28 @@
       document.getElementById('lastSyncLabel').textContent = 'Syncing...';
       try {
         const res = await callGasApi('getDashboardData');
-
         if (!res || !res.success) {
           if (res && res.code === 'UNAUTHORIZED') {
-            handleLogout(res.message || 'Sesi Anda telah berakhir. Silakan login kembali.');
+            handleLogout(res.message || 'Session expired. Please sign in again.');
             return;
           }
-          throw new Error((res && res.message) || 'Gagal mengambil data dashboard.');
+          throw new Error((res && res.message) || 'Failed to load dashboard data.');
         }
 
         const data = res.data;
         appData = data;
         if (data.logoDataUrl) applyLogos(data.logoDataUrl);
         document.getElementById('topbarTitle').textContent = data.spreadsheetName || 'MOBE EV Rental — Operations Dashboard';
-        document.getElementById('lastSyncLabel').textContent = 'Synced: ' + data.lastSync;
-        document.getElementById('sheetUpdatedInfo').textContent = (data.sheetUpdated ? data.sheetUpdated + ' • ' : '') + 'Source: Simple Daily Tracker';
+        document.getElementById('lastSyncLabel').textContent = 'Synced ' + data.lastSync;
+        document.getElementById('sheetUpdatedInfo').textContent = data.sheetUpdated || 'Simple Daily Tracker';
         document.getElementById('navUnitCount').textContent = (data.units || []).length;
-
         const driverList = (data.driverDatabase && data.driverDatabase.drivers) ? data.driverDatabase.drivers : [];
         document.getElementById('navDriverCount').textContent = driverList.length;
 
-        renderKPIs();
-        renderCharts();
-        renderAreas();
+        renderAreaDeck();
+        renderKpiDock();
+        renderStripedChart();
+        renderArcGauge();
         renderStockBreakdown();
         renderMisSections();
         populateFilters();
@@ -1666,200 +1782,155 @@
       if (autoSyncTimer) { clearInterval(autoSyncTimer); autoSyncTimer = null; }
     }
 
-    function setAreaChartMode(isStacked) {
-      areaChartStacked = isStacked;
-      document.getElementById('btnChartStacked').classList.toggle('active', isStacked);
-      document.getElementById('btnChartGrouped').classList.toggle('active', !isStacked);
-      renderCharts();
-    }
-
-    function renderCharts() {
-      if (!chartsReady || !appData || typeof google === 'undefined' || !google.visualization) return;
-
-      const areaEl = document.getElementById('areaComparisonChart');
-      const compEl = document.getElementById('fleetCompositionChart');
-      if (!areaEl || !compEl) return;
-
+    function renderAreaDeck() {
       const areas = appData.areas || [];
-      if (areas.length) {
-        const areaRows = [['Area', 'Active', 'Locked', 'In Office', 'Cikarang Stock', 'Display / Other']];
-        areas.forEach(a => {
-          areaRows.push([
-            a.name,
-            a.activeUnit || 0,
-            a.lockedUnit || 0,
-            a.inOfficeUnit || 0,
-            a.cikarangStockUnit || 0,
-            a.otherStockUnit || 0
-          ]);
-        });
-
-        const areaData = google.visualization.arrayToDataTable(areaRows);
-        const areaChart = new google.visualization.ColumnChart(areaEl);
-        const areaOptions = {
-          isStacked: areaChartStacked,
-          backgroundColor: 'transparent',
-          chartArea: { left: 42, right: 16, top: 24, bottom: 52, width: '100%', height: '72%' },
-          colors: ['#059669', '#DC2626', '#0284C7', '#F59E0B', '#64748B'],
-          legend: { position: 'bottom', textStyle: { color: '#334155', fontSize: 11 } },
-          hAxis: { textStyle: { color: '#334155', fontSize: 11 } },
-          vAxis: {
-            minValue: 0,
-            gridlines: { color: '#F1F5F9' },
-            textStyle: { color: '#64748B', fontSize: 11 }
-          },
-          bar: { groupWidth: areaChartStacked ? '48%' : '68%' },
-          tooltip: { textStyle: { fontSize: 12 } }
-        };
-
-        google.visualization.events.addListener(areaChart, 'select', () => {
-          const sel = areaChart.getSelection();
-          if (!sel || !sel.length || sel[0].row == null) return;
-          const areaObj = areas[sel[0].row];
-          if (!areaObj) return;
-          const statusMap = {
-            1: '__ACTIVE__',
-            2: '__LOCKED__',
-            3: '__ALL_IN_OFFICE__',
-            4: '__CIKARANG__',
-            5: ''
-          };
-          const targetStatus = statusMap[sel[0].column] !== undefined ? statusMap[sel[0].column] : '';
-          applyQuickFilter(areaObj.name, targetStatus);
-        });
-
-        areaChart.draw(areaData, areaOptions);
-      } else {
-        areaEl.innerHTML = '<div style="text-align:center;padding-top:110px;color:#64748B;">No area data available.</div>';
-      }
-
-      const s = appData.summary || {};
-      const compSlices = [
-        { label: 'Active', val: s.activeUnit || 0, status: '__ACTIVE__', color: '#059669' },
-        { label: 'Locked', val: s.lockedUnit || 0, status: '__LOCKED__', color: '#DC2626' },
-        { label: 'In Office (Regular)', val: s.inOfficeRegular || 0, status: 'In Office', color: '#0284C7' },
-        { label: 'In Office (New Unit)', val: s.inOfficeNew || 0, status: 'In Office (New)', color: '#38BDF8' },
-        { label: 'Cikarang Stock', val: s.cikarangStockUnit || 0, status: '__CIKARANG__', color: '#F59E0B' },
-        { label: 'Display / Other', val: s.otherStockUnit || 0, status: '', color: '#64748B' }
-      ].filter(item => item.val > 0);
-
-      if (compSlices.length) {
-        const compRows = [['Status', 'Units']].concat(compSlices.map(item => [item.label, item.val]));
-        const compData = google.visualization.arrayToDataTable(compRows);
-        const compChart = new google.visualization.PieChart(compEl);
-        const compOptions = {
-          pieHole: 0.52,
-          backgroundColor: 'transparent',
-          chartArea: { left: 16, right: 16, top: 18, bottom: 48, width: '100%', height: '78%' },
-          colors: compSlices.map(item => item.color),
-          legend: { position: 'bottom', textStyle: { color: '#334155', fontSize: 11 } },
-          pieSliceText: 'value',
-          pieSliceTextStyle: { fontSize: 11, bold: true },
-          tooltip: { textStyle: { fontSize: 12 } }
-        };
-
-        google.visualization.events.addListener(compChart, 'select', () => {
-          const sel = compChart.getSelection();
-          if (!sel || !sel.length || sel[0].row == null) return;
-          const chosen = compSlices[sel[0].row];
-          if (chosen) applyQuickFilter('', chosen.status);
-        });
-
-        compChart.draw(compData, compOptions);
-      } else {
-        compEl.innerHTML = '<div style="text-align:center;padding-top:110px;color:#64748B;">No unit data available.</div>';
-      }
-    }
-
-    function renderKPIs() {
-      const s = appData.summary;
-      const items = [
-        { label: 'Total Fleet', val: s.totalUnit, sub: 'View all units in directory', cls: '', filterStatus: '' },
-        { label: 'Active Units', val: s.activeUnit, sub: 'Active with customer', cls: 'text-green', filterStatus: '__ACTIVE__' },
-        { label: 'Locked Units', val: s.lockedUnit, sub: 'Locked with customer', cls: 'text-red', filterStatus: '__LOCKED__' },
-        { label: 'In Office', val: s.inOfficeUnit, sub: 'Regular: ' + s.inOfficeRegular + ' • New: ' + s.inOfficeNew, cls: 'text-accent', filterStatus: '__ALL_IN_OFFICE__' },
-        { label: 'Cikarang Stock', val: s.cikarangStockUnit, sub: 'New unit stock in Cikarang', cls: 'text-accent', filterStatus: '__CIKARANG__' },
-        ...(s.otherStockUnit > 0 ? [{ label: 'Display / Other', val: s.otherStockUnit, sub: 'Surabaya / In Process / Workshop', cls: '' }] : []),
-        { label: 'Total Billed', val: formatCurrency(s.totalBilled), sub: 'Gross rental billed', cls: '' },
-        { label: 'Total Collected', val: formatCurrency(s.totalCollected), sub: 'Collection rate: ' + s.collectionRate, cls: 'text-green' },
-        { label: 'Total Outstanding', val: formatCurrency(s.totalOutstanding), sub: 'Pending receivables', cls: 'text-red' }
-      ];
-      document.getElementById('kpiGrid').innerHTML = items.map(k => {
-        const isClickable = k.filterStatus !== undefined;
+      document.getElementById('areaDeck').innerHTML = areas.map((a, idx) => {
+        const tot = Math.max(1, a.totalUnit || 0);
+        const actW = Math.round(((a.activeUnit || 0) / tot) * 100);
+        const lockW = Math.round(((a.lockedUnit || 0) / tot) * 100);
+        const stockW = Math.max(0, 100 - actW - lockW);
         return `
-          <div class="card kpi-card ${isClickable ? 'kpi-clickable' : ''}"
-               ${isClickable ? `data-status="${k.filterStatus}" onclick="applyQuickFilter('', this.dataset.status)" title="Click to open in Fleet Directory"` : ''}>
-            <div class="kpi-label">${esc(k.label)}</div>
-            <div class="kpi-val ${k.cls}">${esc(k.val)}</div>
-            <div class="kpi-sub">${esc(k.sub)}</div>
+          <div class="area-tile anim-rise" style="animation-delay:${idx * 0.08}s"
+               data-area="${esc(a.name)}" onclick="applyQuickFilter(this.dataset.area, '')">
+            <div class="area-tile-top">
+              <div class="area-tile-name">${esc(a.name)}</div>
+              <span class="area-tile-total">${a.totalUnit || 0} Units</span>
+            </div>
+            <div class="area-tile-nums">
+              <div class="area-tile-big">${a.activeUnit || 0}</div>
+              <div class="area-tile-meta">Active &bull; <strong class="text-red">${a.lockedUnit || 0} Locked</strong></div>
+            </div>
+            <div class="mini-bar-track">
+              <div class="mini-bar-active" style="width:${actW}%"></div>
+              <div class="mini-bar-locked" style="width:${lockW}%"></div>
+              <div class="mini-bar-stock" style="width:${stockW}%"></div>
+            </div>
+            <div class="area-tile-foot">
+              <span>Office: <strong>${a.inOfficeUnit || 0}</strong></span>
+              <span>Out: <strong class="text-red">${formatShortIDR(a.totalOutstanding)}</strong></span>
+            </div>
           </div>
         `;
       }).join('');
     }
 
-    function renderAreas() {
-      const areas = appData.areas || [];
-      document.getElementById('areaGrid').innerHTML = areas.map(a => `
-        <div class="card">
-          <div class="area-card-head">
-            <div class="area-card-title">${esc(a.name)}</div>
-            <span class="badge b-gray" style="cursor:pointer;" data-area="${esc(a.name)}" onclick="applyQuickFilter(this.dataset.area, '')" title="View all units in ${esc(a.name)}">${a.totalUnit} Units</span>
+    function renderKpiDock() {
+      const s = appData.summary || {};
+      const cards = [
+        { label: 'Total Fleet', val: s.totalUnit || 0, sub: 'All tracked EV units', status: '', bars: [55, 70, 62, 85, 100], red: false },
+        { label: 'Active Units', val: s.activeUnit || 0, sub: 'Active with customer', status: '__ACTIVE__', bars: [45, 65, 78, 88, 100], red: false },
+        { label: 'Locked Units', val: s.lockedUnit || 0, sub: 'Requires follow-up', status: '__LOCKED__', bars: [35, 50, 42, 70, 90], red: true },
+        { label: 'Office & Stock', val: (s.inOfficeUnit || 0) + (s.cikarangStockUnit || 0), sub: `Office ${s.inOfficeUnit || 0} • Cikarang ${s.cikarangStockUnit || 0}`, status: '__ALL_IN_OFFICE__', bars: [40, 60, 55, 75, 85], red: false }
+      ];
+
+      document.getElementById('kpiDock').innerHTML = cards.map((c, idx) => `
+        <div class="kpi-item anim-up" style="animation-delay:${0.1 + idx * 0.06}s"
+             data-status="${c.status}" onclick="applyQuickFilter('', this.dataset.status)">
+          <div class="kpi-top">
+            <span>${esc(c.label)}</span>
+            <span style="color:var(--sky-500);">&rsaquo;</span>
           </div>
-          <div class="area-stats">
-            <div class="area-stat-box area-stat-clickable" data-area="${esc(a.name)}" onclick="applyQuickFilter(this.dataset.area, '__ACTIVE__')" title="Filter Active units in ${esc(a.name)}"><span>Active / Locked</span><strong class="text-green">${a.activeUnit}</strong> / <strong class="text-red">${a.lockedUnit}</strong></div>
-            <div class="area-stat-box area-stat-clickable" data-area="${esc(a.name)}" data-status="__ALL_IN_OFFICE__" onclick="applyQuickFilter(this.dataset.area, this.dataset.status)" title="Click to filter In Office units in ${esc(a.name)}"><span>In Office</span><strong class="text-accent">${a.inOfficeUnit || 0}</strong>${a.inOfficeNew ? ` <small style="color:var(--muted);font-weight:500;">(${a.inOfficeNew} new)</small>` : ''}</div>
-            <div class="area-stat-box area-stat-clickable" data-area="${esc(a.name)}" data-status="__CIKARANG__" onclick="applyQuickFilter(this.dataset.area, this.dataset.status)" title="Click to filter Cikarang Stock units in ${esc(a.name)}"><span>Cikarang Stock</span><strong class="text-accent">${a.cikarangStockUnit || 0}</strong></div>
-            ${a.otherStockUnit ? `<div class="area-stat-box area-stat-clickable" data-area="${esc(a.name)}" data-status="__DISPLAY__" onclick="applyQuickFilter(this.dataset.area, this.dataset.status)" title="Click to filter Display Surabaya units in ${esc(a.name)}"><span>Display Surabaya</span><strong class="text-accent">${a.otherStockUnit}</strong></div>` : ''}
-            <div class="area-stat-box"><span>Total Billed</span><strong>${formatCurrency(a.totalBilled)}</strong></div>
-            <div class="area-stat-box"><span>Total Collected</span><strong class="text-green">${formatCurrency(a.totalCollected)}</strong></div>
-            <div class="area-stat-box"><span>Outstanding</span><strong class="text-red">${formatCurrency(a.totalOutstanding)}</strong></div>
+          <div class="kpi-val ${c.red ? 'text-red' : ''}">${esc(c.val)}</div>
+          <div class="spark-row">
+            ${c.bars.map((h, i) => `<div class="spark-bar ${c.red ? 'red' : ''} ${i === c.bars.length - 1 ? 'hi' : ''}" style="height:${h}%"></div>`).join('')}
           </div>
+          <div class="kpi-sub">${esc(c.sub)}</div>
         </div>
       `).join('');
+    }
+
+    function renderStripedChart() {
+      const areas = appData.areas || [];
+      const wrap = document.getElementById('stripedChart');
+      if (!areas.length) {
+        wrap.innerHTML = '<div style="color:var(--muted);">No area financial data available.</div>';
+        return;
+      }
+
+      const maxVal = Math.max(1, ...areas.map(a => Math.max(a.totalCollected || 0, a.totalOutstanding || 0)));
+      const s = appData.summary || {};
+      document.getElementById('focusCollected').textContent = formatCurrency(s.totalCollected);
+      document.getElementById('focusOutstanding').textContent = formatCurrency(s.totalOutstanding);
+
+      wrap.innerHTML = '<div class="div-axis-line"></div>' + areas.map((a, idx) => {
+        const posH = Math.max(6, Math.round(((a.totalCollected || 0) / maxVal) * 100));
+        const negH = Math.max(6, Math.round(((a.totalOutstanding || 0) / maxVal) * 100));
+        return `
+          <div class="div-col" data-idx="${idx}"
+               onmouseenter="focusAreaMetric(${idx})"
+               onmouseleave="resetAreaMetric()"
+               onclick="applyQuickFilter('${escAttr(a.name)}', '')">
+            <div class="div-half top">
+              <div class="striped-bar pos" style="height:${posH}%" title="${esc(a.name)} Collected: ${formatCurrency(a.totalCollected)}"></div>
+            </div>
+            <div class="div-half bot">
+              <div class="striped-bar neg" style="height:${negH}%" title="${esc(a.name)} Outstanding: ${formatCurrency(a.totalOutstanding)}"></div>
+            </div>
+            <div class="div-label">${esc(a.name)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function focusAreaMetric(idx) {
+      const a = (appData && appData.areas) ? appData.areas[idx] : null;
+      if (!a) return;
+      document.getElementById('stripedSubtitle').textContent = `Showing ${a.name} — Click bar to filter Fleet Directory`;
+      document.getElementById('focusCollected').textContent = formatCurrency(a.totalCollected);
+      document.getElementById('focusOutstanding').textContent = formatCurrency(a.totalOutstanding);
+    }
+
+    function resetAreaMetric() {
+      const s = (appData && appData.summary) ? appData.summary : {};
+      document.getElementById('stripedSubtitle').textContent = 'Hover or click an area bar to inspect & filter units';
+      document.getElementById('focusCollected').textContent = formatCurrency(s.totalCollected);
+      document.getElementById('focusOutstanding').textContent = formatCurrency(s.totalOutstanding);
+    }
+
+    function renderArcGauge() {
+      const s = appData.summary || {};
+      const rawRate = String(s.collectionRate || '0').replace(/[^0-9.]/g, '');
+      const pct = Math.min(100, Math.max(0, parseFloat(rawRate) || 0));
+      const arcLen = 276.5;
+      const offset = arcLen - (arcLen * pct) / 100;
+
+      document.getElementById('gaugePct').textContent = s.collectionRate || (pct.toFixed(1) + '%');
+      document.getElementById('gaugeBilled').textContent = formatShortIDR(s.totalBilled);
+      document.getElementById('gaugeOut').textContent = formatShortIDR(s.totalOutstanding);
+      document.getElementById('lockedReviewCount').textContent = `${s.lockedUnit || 0} units ›`;
+
+      requestAnimationFrame(() => {
+        const path = document.getElementById('gaugeArcPath');
+        if (path) path.style.strokeDashoffset = offset.toFixed(1);
+      });
     }
 
     function renderStockBreakdown() {
       const areas = appData.areas || [];
       const tbody = document.getElementById('stockBreakdownBody');
       if (!areas.length) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:#64748B;">No area data available.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--muted);">No area data available.</td></tr>';
         return;
       }
 
-      let totReg = 0;
-      let totNew = 0;
-      let totOffice = 0;
-      let totCikarang = 0;
-      let totOther = 0;
-
+      let totReg = 0, totNew = 0, totOffice = 0, totCikarang = 0, totOther = 0;
       const rowsHtml = areas.map(a => {
-        const reg = a.inOfficeRegular || 0;
-        const nw = a.inOfficeNew || 0;
-        const off = a.inOfficeUnit || 0;
-        const cik = a.cikarangStockUnit || 0;
-        const oth = a.otherStockUnit || 0;
-        const nonDeployed = off + cik + oth;
-
-        totReg += reg;
-        totNew += nw;
-        totOffice += off;
-        totCikarang += cik;
-        totOther += oth;
-
+        const reg = a.inOfficeRegular || 0, nw = a.inOfficeNew || 0, off = a.inOfficeUnit || 0;
+        const cik = a.cikarangStockUnit || 0, oth = a.otherStockUnit || 0;
+        totReg += reg; totNew += nw; totOffice += off; totCikarang += cik; totOther += oth;
         return `
-          <tr class="clickable-row" data-area="${esc(a.name)}" onclick="applyQuickFilter(this.dataset.area, '__ALL_IN_OFFICE__')" title="View In Office units in ${esc(a.name)}">
+          <tr class="clickable-row" data-area="${esc(a.name)}" onclick="applyQuickFilter(this.dataset.area, '__ALL_IN_OFFICE__')">
             <td><strong>${esc(a.name)}</strong></td>
             <td class="num">${reg}</td>
             <td class="num">${nw}</td>
-            <td class="num"><strong class="text-accent">${off}</strong></td>
-            <td class="num"><strong class="text-accent">${cik}</strong></td>
+            <td class="num"><strong class="text-sky">${off}</strong></td>
+            <td class="num"><strong class="text-sky">${cik}</strong></td>
             <td class="num">${oth}</td>
-            <td class="num"><strong>${nonDeployed}</strong></td>
+            <td class="num"><strong>${off + cik + oth}</strong></td>
           </tr>
         `;
       }).join('');
 
-      const grandNonDeployed = totOffice + totCikarang + totOther;
       tbody.innerHTML = rowsHtml + `
         <tr class="row-total">
           <td>TOTAL</td>
@@ -1868,7 +1939,7 @@
           <td class="num">${totOffice}</td>
           <td class="num">${totCikarang}</td>
           <td class="num">${totOther}</td>
-          <td class="num">${grandNonDeployed}</td>
+          <td class="num">${totOffice + totCikarang + totOther}</td>
         </tr>
       `;
     }
@@ -1897,7 +1968,7 @@
         fleetSec.classList.remove('hidden');
         document.getElementById('misFleetBody').innerHTML = mis.fleetBreakdown.map(row => `
           <tr class="${row.isTotal ? 'row-total' : ''}">
-            <td class="mis-status-cell">${esc(row.status)}</td>
+            <td><strong>${esc(row.status)}</strong></td>
             <td class="num"><span class="mis-sub-hint" title="Regular <=2d: ${row.jabo.regular} | Overdue >2d: ${row.jabo.overdue}">${row.jabo.subtotal}</span></td>
             <td class="num"><span class="mis-sub-hint" title="Regular <=2d: ${row.dtj.regular} | Overdue >2d: ${row.dtj.overdue}">${row.dtj.subtotal}</span></td>
             <td class="num"><span class="mis-sub-hint" title="Regular <=2d: ${row.bali.regular} | Overdue >2d: ${row.bali.overdue}">${row.bali.subtotal}</span></td>
@@ -1911,29 +1982,17 @@
 
       if (mis.commercialSummary && mis.commercialSummary.length) {
         commSec.classList.remove('hidden');
-        const shortHeader = h => {
+        const headers = (mis.commercialHeaders || []).map(h => {
           const t = String(h || '').trim();
           if (/jabodetabek/i.test(t)) return 'Jabo';
           if (/bali/i.test(t)) return 'Bali';
           return t;
-        };
-        const headers = (mis.commercialHeaders || []).map(shortHeader);
-        document.getElementById('misCommercialHead').innerHTML = `
-          <tr>
-            ${headers.map((h, i) => `<th class="${i > 0 ? 'num' : ''}">${esc(h)}</th>`).join('')}
-          </tr>
-        `;
+        });
+        document.getElementById('misCommercialHead').innerHTML = `<tr>${headers.map((h, i) => `<th class="${i > 0 ? 'num' : ''}">${esc(h)}</th>`).join('')}</tr>`;
         document.getElementById('misCommercialBody').innerHTML = mis.commercialSummary.map(row => {
           const p = String(row.particular || '');
-          const isCollection = /collected/i.test(p);
-          const isOutstanding = /outstanding/i.test(p);
-          const valCls = isCollection ? 'text-green' : (isOutstanding ? 'text-red' : '');
-          return `
-            <tr>
-              <td class="mis-status-cell">${esc(p)}</td>
-              ${row.values.map(v => `<td class="num ${valCls}">${esc(v || '-')}</td>`).join('')}
-            </tr>
-          `;
+          const cls = /collected/i.test(p) ? 'text-green' : (/outstanding/i.test(p) ? 'text-red' : '');
+          return `<tr><td><strong>${esc(p)}</strong></td>${row.values.map(v => `<td class="num ${cls}">${esc(v || '-')}</td>`).join('')}</tr>`;
         }).join('');
       } else {
         commSec.classList.add('hidden');
@@ -1950,8 +2009,7 @@
       const areas = [...new Set(units.map(u => u.area).filter(Boolean))];
       const statuses = [...new Set(units.map(u => u.statusBike).filter(Boolean))];
 
-      areaSel.innerHTML = '<option value="">All Areas</option>' +
-        areas.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join('');
+      areaSel.innerHTML = '<option value="">All Areas</option>' + areas.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join('');
       statusSel.innerHTML = '<option value="">All Statuses</option>' +
         '<option value="__ACTIVE__">Active Units</option>' +
         '<option value="__LOCKED__">Locked Units</option>' +
@@ -1961,29 +2019,19 @@
         statuses.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
 
       if (areas.includes(prevArea)) areaSel.value = prevArea;
-      if (prevStatus === '__ACTIVE__' || prevStatus === '__LOCKED__' || prevStatus === '__ALL_IN_OFFICE__' || prevStatus === '__CIKARANG__' || prevStatus === '__DISPLAY__' || statuses.includes(prevStatus)) {
+      if (['__ACTIVE__', '__LOCKED__', '__ALL_IN_OFFICE__', '__CIKARANG__', '__DISPLAY__'].includes(prevStatus) || statuses.includes(prevStatus)) {
         statusSel.value = prevStatus;
       }
     }
 
     function applyQuickFilter(areaName, statusVal) {
-      const areaSel = document.getElementById('areaFilter');
-      const statusSel = document.getElementById('statusFilter');
       document.getElementById('searchInput').value = '';
-      areaSel.value = areaName || '';
-      statusSel.value = statusVal || '';
+      document.getElementById('areaFilter').value = areaName || '';
+      document.getElementById('statusFilter').value = statusVal || '';
       renderTable();
       switchTab('directory');
-
-      const labelMap = {
-        '__ACTIVE__': 'Active Units',
-        '__LOCKED__': 'Locked Units',
-        '__ALL_IN_OFFICE__': 'In Office',
-        '__CIKARANG__': 'Cikarang Stock',
-        '__DISPLAY__': 'Display Surabaya'
-      };
-      const label = labelMap[statusVal] || statusVal || 'All Units';
-      showToast(`Active filter: ${label}${areaName ? ' (' + areaName + ')' : ''}`, false);
+      const labelMap = { '__ACTIVE__': 'Active Units', '__LOCKED__': 'Locked Units', '__ALL_IN_OFFICE__': 'In Office', '__CIKARANG__': 'Cikarang Stock', '__DISPLAY__': 'Display Surabaya' };
+      showToast(`Filter: ${labelMap[statusVal] || statusVal || 'All Units'}${areaName ? ' (' + areaName + ')' : ''}`, false);
     }
 
     function resetFilters() {
@@ -1996,12 +2044,8 @@
     }
 
     function sortTable(key) {
-      if (sortState.key === key) {
-        sortState.dir = sortState.dir === 'asc' ? 'desc' : 'asc';
-      } else {
-        sortState.key = key;
-        sortState.dir = key === 'driverName' ? 'asc' : 'desc';
-      }
+      if (sortState.key === key) sortState.dir = sortState.dir === 'asc' ? 'desc' : 'asc';
+      else { sortState.key = key; sortState.dir = key === 'driverName' ? 'asc' : 'desc'; }
       updateSortIndicators();
       renderTable();
     }
@@ -2009,8 +2053,7 @@
     function updateSortIndicators() {
       ['driverName', 'daysRent', 'totalBilled', 'totalCollected', 'totalOutstanding', 'daysOutstanding'].forEach(k => {
         const el = document.getElementById('sort-' + k);
-        if (!el) return;
-        el.textContent = sortState.key === k ? (sortState.dir === 'asc' ? '▲' : '▼') : '';
+        if (el) el.textContent = sortState.key === k ? (sortState.dir === 'asc' ? '▲' : '▼') : '';
       });
     }
 
@@ -2022,20 +2065,14 @@
 
       const filtered = (appData.units || []).filter(u => {
         if (areaVal && u.area !== areaVal) return false;
-        if (statusVal === '__ACTIVE__') {
-          if (!String(u.statusBike || '').toLowerCase().includes('active')) return false;
-        } else if (statusVal === '__LOCKED__') {
-          if (!String(u.statusBike || '').toLowerCase().includes('lock')) return false;
-        } else if (statusVal === '__ALL_IN_OFFICE__') {
-          if (!String(u.statusBike || '').toLowerCase().includes('in office')) return false;
-        } else if (statusVal === '__CIKARANG__') {
-          if (!String(u.statusBike || '').toLowerCase().includes('cikarang')) return false;
-        } else if (statusVal === '__DISPLAY__') {
-          const st = String(u.statusBike || '').toLowerCase();
-          if (!st.includes('display') && !st.includes('surabaya')) return false;
-        } else if (statusVal && u.statusBike !== statusVal) {
-          return false;
-        }
+        const st = String(u.statusBike || '').toLowerCase();
+        if (statusVal === '__ACTIVE__' && !st.includes('active')) return false;
+        else if (statusVal === '__LOCKED__' && !st.includes('lock')) return false;
+        else if (statusVal === '__ALL_IN_OFFICE__' && !st.includes('in office')) return false;
+        else if (statusVal === '__CIKARANG__' && !st.includes('cikarang')) return false;
+        else if (statusVal === '__DISPLAY__' && !st.includes('display') && !st.includes('surabaya')) return false;
+        else if (statusVal && !statusVal.startsWith('__') && u.statusBike !== statusVal) return false;
+
         if (q) {
           const hay = `${u.area} ${u.driverName} ${u.plateNumber} ${u.statusBike} ${u.actionNote}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -2044,33 +2081,26 @@
       });
 
       if (sortState.key) {
-        const key = sortState.key;
-        const mult = sortState.dir === 'asc' ? 1 : -1;
-        filtered.sort((a, b) => {
-          const va = a[key];
-          const vb = b[key];
-          if (typeof va === 'number' && typeof vb === 'number') return (va - vb) * mult;
-          return String(va || '').localeCompare(String(vb || '')) * mult;
-        });
+        const key = sortState.key, mult = sortState.dir === 'asc' ? 1 : -1;
+        filtered.sort((a, b) => (typeof a[key] === 'number' && typeof b[key] === 'number')
+          ? (a[key] - b[key]) * mult
+          : String(a[key] || '').localeCompare(String(b[key] || '')) * mult);
       }
-
       return filtered;
     }
 
     function renderTable() {
       const rows = getFilteredUnits();
       currentFilteredRows = rows;
-      const sumOut = rows.reduce((acc, u) => acc + u.totalOutstanding, 0);
-
-      document.getElementById('tableCountMeta').textContent = `Showing ${rows.length} of ${(appData.units || []).length} units (click a row for details)`;
+      const sumOut = rows.reduce((acc, u) => acc + (u.totalOutstanding || 0), 0);
+      document.getElementById('tableCountMeta').textContent = `Showing ${rows.length} of ${(appData.units || []).length} units (click row for details)`;
       document.getElementById('filteredOutTotal').textContent = `Filtered Outstanding: ${formatCurrency(sumOut)}`;
 
       const tbody = document.getElementById('unitTableBody');
       const mobileList = document.getElementById('mobileUnitList');
-
       if (!rows.length) {
-        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;padding:32px;color:#64748B;">No records match your current filters.</td></tr>';
-        mobileList.innerHTML = '<div style="text-align:center;padding:32px;color:#64748B;">No records match your current filters.</div>';
+        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;padding:32px;color:var(--muted);">No records match your filters.</td></tr>';
+        mobileList.innerHTML = '<div style="text-align:center;padding:32px;color:var(--muted);">No records match your filters.</div>';
         return;
       }
 
@@ -2119,7 +2149,6 @@
       document.getElementById('modalCopyBtn').classList.toggle('hidden', !modalPlateText);
       document.getElementById('modalDriver').textContent = u.driverName || '-';
       document.getElementById('modalSubtitle').textContent = `${u.area} • Plate: ${u.plateNumber || '-'} • No #${u.no || '-'}`;
-
       document.getElementById('modalBody').innerHTML = `
         <div class="modal-item"><span>Bike Status</span><div>${statusBadge(u.statusBike)}</div></div>
         <div class="modal-item"><span>Days Rent / Overdue</span><strong>${u.daysRent} days / ${u.daysOutstanding} days</strong></div>
@@ -2134,23 +2163,18 @@
       document.getElementById('unitModal').classList.remove('hidden');
     }
 
-    /* DRIVER DATABASE FUNCTIONS */
+    /* DRIVER DATABASE */
     function populateDriverFilters() {
-      const db = appData && appData.driverDatabase ? appData.driverDatabase : { drivers: [], sources: [] };
-      const drivers = db.drivers || [];
+      const db = (appData && appData.driverDatabase) ? appData.driverDatabase : { drivers: [], sources: [] };
       const statusSel = document.getElementById('driverStatusFilter');
       const prevStatus = statusSel.value;
-
-      const statuses = [...new Set(drivers.map(d => d.status).filter(Boolean))];
-      statusSel.innerHTML = '<option value="">All Statuses</option>' +
-        statuses.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+      const statuses = [...new Set((db.drivers || []).map(d => d.status).filter(Boolean))];
+      statusSel.innerHTML = '<option value="">All Statuses</option>' + statuses.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
       if (statuses.includes(prevStatus)) statusSel.value = prevStatus;
 
-      const sourceMetaEl = document.getElementById('driverSourceMeta');
-      if (sourceMetaEl && Array.isArray(db.sources)) {
-        sourceMetaEl.textContent = db.sources
-          .map(s => `${s.source}: ${s.found ? s.count + ' records' : 'tab not found'}`)
-          .join(' • ');
+      const meta = document.getElementById('driverSourceMeta');
+      if (meta && Array.isArray(db.sources)) {
+        meta.textContent = db.sources.map(s => `${s.source}: ${s.found ? s.count + ' records' : 'not found'}`).join(' • ');
       }
     }
 
@@ -2165,12 +2189,8 @@
     }
 
     function sortDriverTable(key) {
-      if (driverSortState.key === key) {
-        driverSortState.dir = driverSortState.dir === 'asc' ? 'desc' : 'asc';
-      } else {
-        driverSortState.key = key;
-        driverSortState.dir = 'asc';
-      }
+      if (driverSortState.key === key) driverSortState.dir = driverSortState.dir === 'asc' ? 'desc' : 'asc';
+      else { driverSortState.key = key; driverSortState.dir = 'asc'; }
       const el = document.getElementById('dsort-driverName');
       if (el) el.textContent = driverSortState.key === 'driverName' ? (driverSortState.dir === 'asc' ? '▲' : '▼') : '';
       renderDriverTable();
@@ -2186,38 +2206,31 @@
         if (sourceVal && d.source !== sourceVal) return false;
         if (statusVal && d.status !== statusVal) return false;
         if (q) {
-          const allFieldValues = (d.fields || []).map(f => f.value).join(' ');
-          const hay = `${d.source} ${d.driverName} ${d.phone} ${d.nik} ${d.address} ${d.plateNumber} ${d.status} ${allFieldValues}`.toLowerCase();
+          const allFields = (d.fields || []).map(f => f.value).join(' ');
+          const hay = `${d.source} ${d.driverName} ${d.phone} ${d.nik} ${d.address} ${d.plateNumber} ${d.status} ${allFields}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
 
       if (driverSortState.key) {
-        const key = driverSortState.key;
-        const mult = driverSortState.dir === 'asc' ? 1 : -1;
+        const key = driverSortState.key, mult = driverSortState.dir === 'asc' ? 1 : -1;
         filtered.sort((a, b) => String(a[key] || '').localeCompare(String(b[key] || '')) * mult);
       }
-
       return filtered;
     }
 
     function renderDriverTable() {
-      const totalDrivers = (appData && appData.driverDatabase && appData.driverDatabase.drivers) ? appData.driverDatabase.drivers.length : 0;
+      const total = (appData && appData.driverDatabase && appData.driverDatabase.drivers) ? appData.driverDatabase.drivers.length : 0;
       const rows = getFilteredDrivers();
       currentFilteredDrivers = rows;
-
-      document.getElementById('driverCountMeta').textContent = `Showing ${rows.length} of ${totalDrivers} drivers (click a row for full details)`;
+      document.getElementById('driverCountMeta').textContent = `Showing ${rows.length} of ${total} drivers (click row for details)`;
 
       const tbody = document.getElementById('driverTableBody');
       const mobileList = document.getElementById('mobileDriverList');
-
       if (!rows.length) {
-        const emptyMsg = totalDrivers === 0
-          ? 'No driver data with status "Active in Customer" or "Locked W/ Customer" found in mobe-database or dtj-database.'
-          : 'No driver records match your current filters.';
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:32px;color:#64748B;">${esc(emptyMsg)}</td></tr>`;
-        mobileList.innerHTML = `<div style="text-align:center;padding:32px;color:#64748B;">${esc(emptyMsg)}</div>`;
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:32px;color:var(--muted);">No driver records found.</td></tr>';
+        mobileList.innerHTML = '<div style="text-align:center;padding:32px;color:var(--muted);">No driver records found.</div>';
         return;
       }
 
@@ -2239,7 +2252,7 @@
           <div class="uc-top">
             <div>
               <div class="uc-driver">${esc(d.driverName || '-')}</div>
-              <div class="uc-sub">${esc(d.source)} (${esc(d.sheetName)}) &bull; ${esc(d.plateNumber || '-')}</div>
+              <div class="uc-sub">${esc(d.source)} &bull; ${esc(d.plateNumber || '-')}</div>
             </div>
             ${statusBadge(d.status)}
           </div>
@@ -2248,9 +2261,7 @@
             <div class="uc-metric"><span>NIK</span><strong>${esc(d.nik || '-')}</strong></div>
             <div class="uc-metric"><span>Plate</span><strong>${esc(d.plateNumber || '-')}</strong></div>
           </div>
-          <div class="uc-foot">
-            <span>${esc(d.address || '-')}</span>
-          </div>
+          <div class="uc-foot"><span>${esc(d.address || '-')}</span></div>
         </div>
       `).join('');
     }
@@ -2262,30 +2273,15 @@
       document.getElementById('modalCopyBtn').classList.toggle('hidden', !modalPlateText);
       document.getElementById('modalDriver').textContent = d.driverName || '-';
       document.getElementById('modalSubtitle').textContent = `${d.source} (${d.sheetName}) • Plate: ${d.plateNumber || '-'}`;
-
-      const fields = Array.isArray(d.fields) && d.fields.length
-        ? d.fields
-        : [
-            { label: 'Driver Name', value: d.driverName },
-            { label: 'Phone', value: d.phone },
-            { label: 'NIK', value: d.nik },
-            { label: 'Address', value: d.address },
-            { label: 'Plate Number', value: d.plateNumber },
-            { label: 'Status', value: d.status }
-          ];
-
+      const fields = Array.isArray(d.fields) && d.fields.length ? d.fields : [
+        { label: 'Driver Name', value: d.driverName }, { label: 'Phone', value: d.phone },
+        { label: 'NIK', value: d.nik }, { label: 'Address', value: d.address },
+        { label: 'Plate Number', value: d.plateNumber }, { label: 'Status', value: d.status }
+      ];
       document.getElementById('modalBody').innerHTML = fields.map(f => {
-        const isLong = String(f.label || '').toLowerCase().includes('alamat') ||
-          String(f.label || '').toLowerCase().includes('address') ||
-          String(f.value || '').length > 42;
-        return `
-          <div class="modal-item ${isLong ? 'full' : ''}">
-            <span>${esc(f.label)}</span>
-            <strong>${esc(f.value || '-')}</strong>
-          </div>
-        `;
+        const isLong = /alamat|address/i.test(f.label || '') || String(f.value || '').length > 42;
+        return `<div class="modal-item ${isLong ? 'full' : ''}"><span>${esc(f.label)}</span><strong>${esc(f.value || '-')}</strong></div>`;
       }).join('');
-
       document.getElementById('unitModal').classList.remove('hidden');
     }
 
@@ -2295,12 +2291,8 @@
     }
 
     function copyModalPlate() {
-      if (!modalPlateText) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(modalPlateText).then(() => {
-          showToast('Plate number copied: ' + modalPlateText, false);
-        });
-      }
+      if (!modalPlateText || !navigator.clipboard) return;
+      navigator.clipboard.writeText(modalPlateText).then(() => showToast('Copied: ' + modalPlateText, false));
     }
 
     function statusBadge(s) {
@@ -2326,17 +2318,9 @@
         const lines = [headers.join(',')].concat(drivers.map((d, i) => [
           i + 1, d.source, d.sheetName, d.driverName, d.phone, d.nik, d.address, d.plateNumber, d.status
         ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')));
-
-        const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `MOBE_DTJ_Driver_Database_${new Date().toISOString().slice(0, 10)}.csv`;
-        a.click();
-        URL.revokeObjectURL(url);
+        downloadCsvFile(lines.join('\n'), `MOBE_DTJ_Driver_Database_${new Date().toISOString().slice(0, 10)}.csv`);
         return;
       }
-
       const rows = getFilteredUnits();
       if (!rows.length) return;
       const headers = ['No', 'Area', 'Driver Name', 'Plate Number', 'Bike Status', 'Start Date', 'Days Rent', 'Total Billed', 'DP', 'Total Collected', 'Total Outstanding', 'Days Outstanding', 'Action Note'];
@@ -2344,32 +2328,38 @@
         u.no, u.area, u.driverName, u.plateNumber, u.statusBike, u.startDate,
         u.daysRent, u.totalBilled, u.dp, u.totalCollected, u.totalOutstanding, u.daysOutstanding, u.actionNote
       ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')));
+      downloadCsvFile(lines.join('\n'), `MOBE_Operations_Dashboard_${new Date().toISOString().slice(0, 10)}.csv`);
+    }
 
-      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    function downloadCsvFile(csvText, filename) {
+      const blob = new Blob(['\uFEFF' + csvText], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = `MOBE_Operations_Dashboard_${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
+      a.href = url; a.download = filename; a.click();
       URL.revokeObjectURL(url);
     }
 
-    function formatCurrency(n) {
-      return 'IDR ' + Math.round(n || 0).toLocaleString('en-US');
+    function formatCurrency(n) { return 'IDR ' + Math.round(n || 0).toLocaleString('en-US'); }
+    function formatShortIDR(n) {
+      const val = Math.round(n || 0);
+      if (val >= 1e9) return 'IDR ' + (val / 1e9).toFixed(2) + 'B';
+      if (val >= 1e6) return 'IDR ' + (val / 1e6).toFixed(1) + 'M';
+      if (val >= 1e3) return 'IDR ' + (val / 1e3).toFixed(0) + 'K';
+      return 'IDR ' + val;
     }
-
     function esc(t) {
       return String(t === null || t === undefined ? '' : t)
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
     }
+    function escAttr(t) { return String(t || '').replace(/'/g, "\\'"); }
 
     function showToast(msg, isError) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.className = 'toast' + (isError ? ' error' : '');
       t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 3500);
+      setTimeout(() => t.classList.add('hidden'), 3200);
     }
   </script>
 </body>
